@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ========================================================
+   L'EMPIRE — Design System
+   "Hôtel Empire" — Dark luxury, architectural, brass-gold
+   ======================================================== */
+
+@theme {
+  /* Ink palette (warm black) */
+  --color-ink: #08070A;
+  --color-ink-2: #0E0C0A;
+  --color-ink-3: #14110D;
+  --color-surface: #181410;
+  --color-surface-2: #221C16;
+  --color-surface-3: #2C251D;
+
+  /* Borders & lines */
+  --color-hairline: #2A2520;
+  --color-hairline-strong: #3D3528;
+
+  /* Bone (warm whites for text) */
+  --color-bone: #F2EEE3;
+  --color-bone-dim: #C2BAA8;
+  --color-bone-mute: #807868;
+  --color-bone-faint: #4A4438;
+
+  /* Gold (the soul of the brand) */
+  --color-gold: #C8A44C;
+  --color-gold-bright: #E4C97A;
+  --color-gold-deep: #8B6F2F;
+
+  /* Functional colors */
+  --color-sage: #7A8F65;
+  --color-sage-dim: #4F5D40;
+  --color-rust: #B5614A;
+  --color-rust-dim: #6E3A2C;
+
+  /* Typography */
+  --font-display: "Bodoni Moda", "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Custom utilities that extend Tailwind */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+  .font-mono-tnum {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum";
+  }
+}
+
+/* Global resets and base styles */
+:root {
+  color-scheme: dark;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Subtle grain texture overlay on the whole app */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-2);
+  border: 2px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-surface-3);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.25s;
+}
+.delay-3 {
+  animation-delay: 0.4s;
+}
+.delay-4 {
+  animation-delay: 0.55s;
+}
+.delay-5 {
+  animation-delay: 0.7s;
+}
+.delay-6 {
+  animation-delay: 0.85s;
+}
