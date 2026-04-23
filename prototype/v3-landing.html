@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Empire — Le Palais de l'Empire</title>
+  <link rel="stylesheet" href="styles-v2.css">
+  <style>
+    /* =============================================
+       V3 LANDING — Video Palace + Clean Cream
+       ============================================= */
+
+    /* --- VIDEO SECTION BASE --- */
+    .video-section {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .video-section video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .video-section .section-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* --- FLOATING NAV --- */
+    .nav-floating {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 16px;
+      background: rgba(255, 253, 247, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(237, 232, 222, 0.6);
+      border-radius: 9999px;
+      box-shadow: 0 4px 24px rgba(14, 13, 11, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .nav-floating.scrolled {
+      background: rgba(255, 253, 247, 0.95);
+      box-shadow: 0 4px 32px rgba(14, 13, 11, 0.12);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 12px;
+    }
+
+    .nav-links a {
+      padding: 7px 14px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(201, 149, 26, 0.08);
+    }
+
+    .nav-cta {
+      padding: 8px 20px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 12px rgba(226, 175, 46, 0.3);
+      margin-left: 8px;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(226, 175, 46, 0.45);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero .video-overlay {
+      background: rgba(10, 9, 7, 0.50);
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 820px;
+      padding: 120px 24px 80px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      animation: pulse-dot 2s infinite;
+    }
+
+    .hero-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .gold-text {
+      background: linear-gradient(135deg, #F5D782 0%, #E2AF2E 30%, #C9951A 60%, #F5D782 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s ease infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+      100% { background-position: 0% center; }
+    }
+
+    .hero-subtitle {
+      font-family: var(--sans);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 560px;
+      margin: 0 auto 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-buttons .btn-outline {
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-buttons .btn-outline:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      background: rgba(226, 175, 46, 0.1);
+    }
+
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-avatars {
+      display: flex;
+    }
+
+    .hero-avatars span {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.65rem;
+      color: white;
+      margin-left: -8px;
+    }
+
+    .hero-avatars span:first-child { margin-left: 0; }
+
+    .hero-social-text {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .hero-social-text strong {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    /* --- GOLD DIVIDER (simple line — used everywhere except hotel) --- */
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-bright) 50%, var(--gold) 80%, transparent);
+    }
+
+    /* --- CORNICHE (used ONLY around hotel section) --- */
+    .corniche {
+      height: 14px;
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(180deg,
+        #4A3818 0%, #6E5A30 8%, #A08858 16%,
+        #C4B08A 28%, #D4C4A0 40%, #E8DCC4 52%,
+        #D4C4A0 64%, #B8A478 76%, #8C7448 88%, #6E5A30 100%
+      );
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .corniche::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #A08858 0px, #A08858 8px, #6E5A30 8px, #6E5A30 10px);
+    }
+    .corniche::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: #4A3818;
+    }
+
+    /* --- MEMBERS CAROUSEL (Atrakt-style rich cards, 2 rows) --- */
+    .members-carousel-section {
+      background: var(--bg);
+      padding: 80px 0;
+      overflow: hidden;
+    }
+
+    .carousel-title-group {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .carousel-row {
+      display: flex;
+      width: max-content;
+      gap: 20px;
+      padding: 0 10px;
+      margin-bottom: 20px;
+    }
+
+    .carousel-row-wrapper {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+      mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+    }
+
+    .carousel-row.scroll-left {
+      animation: scrollLeft 40s linear infinite;
+    }
+    .carousel-row.scroll-right {
+      animation: scrollRight 45s linear infinite;
+    }
+
+    .carousel-row:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes scrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Individual member card */
+    .member-card {
+      width: 320px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--surface-border);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+
+    /* Banner (gradient background unique per member) */
+    .member-banner {
+      height: 100px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .member-banner-text {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      line-height: 1.4;
+      padding: 0 20px;
+    }
+
+    .member-banner-stat {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Avatar overlapping banner */
+    .member-card-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid white;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      position: absolute;
+      bottom: -32px;
+      left: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 2;
+    }
+
+    /* Card body */
+    .member-card-body {
+      padding: 44px 20px 20px;
+    }
+
+    .member-card-name {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .member-card-role {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .member-card-stars {
+      color: var(--gold);
+      font-size: 0.8125rem;
+      letter-spacing: 2px;
+    }
+
+    .OLD-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-on-dark-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* --- HOTEL SECTION --- */
+    .hotel-section {
+      padding: 100px 0;
+      position: relative;
+      overflow: hidden;
+      background: #0C0B09;
+    }
+
+    .hotel-section .section-video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .hotel-dual-videos {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      z-index: 0;
+    }
+
+    .hotel-video-left,
+    .hotel-video-right {
+      width: 50%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* Decorative pillar separator between the 2 videos */
+    .hotel-pillar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Main pillar body */
+    .hotel-pillar::before {
+      content: '';
+      flex: 1;
+      width: 6px;
+      background: linear-gradient(180deg,
+        rgba(201, 149, 26, 0.1),
+        rgba(201, 149, 26, 0.4) 20%,
+        rgba(201, 149, 26, 0.5) 50%,
+        rgba(201, 149, 26, 0.4) 80%,
+        rgba(201, 149, 26, 0.1));
+      border-radius: 3px;
+      box-shadow: 0 0 20px rgba(201, 149, 26, 0.15);
+    }
+
+    /* Pillar capital (top ornament) */
+    .pillar-cap-top,
+    .pillar-cap-bottom {
+      width: 32px;
+      height: 12px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border-radius: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(201, 149, 26, 0.3);
+    }
+
+    .pillar-cap-top {
+      margin-bottom: 4px;
+      border-radius: 4px 4px 2px 2px;
+    }
+
+    .pillar-cap-bottom {
+      margin-top: 4px;
+      border-radius: 2px 2px 4px 4px;
+    }
+
+    /* Diamond ornament in the middle of pillar */
+    .pillar-diamond {
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin: 8px 0;
+      box-shadow: 0 0 16px rgba(201, 149, 26, 0.4);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    @media (max-width: 768px) {
+      .hotel-pillar { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .hotel-video-right { display: none; }
+      .hotel-video-left { width: 100%; object-position: center; }
+    }
+
+    .hotel-section .section-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,11,9,0.7) 0%, rgba(12,11,9,0.5) 50%, rgba(12,11,9,0.8) 100%);
+      z-index: 1;
+    }
+
+    .hotel-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hotel-section .section-title,
+    .hotel-section .section-subtitle,
+    .hotel-section .eyebrow {
+      color: #F5F0E6;
+    }
+    .hotel-section .section-subtitle {
+      color: rgba(245, 240, 230, 0.6);
+    }
+
+    .hotel-title-group {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    /* --- HOTEL TOWER (vertical, bottom to top like a real building) --- */
+    .hotel-tower {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Vertical gold line connecting all floors */
+    .hotel-tower::before {
+      content: '';
+      position: absolute;
+      left: 39px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), rgba(201, 149, 26, 0.3) 60%, rgba(201, 149, 26, 0.1));
+      z-index: 0;
+    }
+
+    /* Crown / top ornament */
+    .tower-crown {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .tower-crown svg {
+      display: inline-block;
+      opacity: 0.4;
+    }
+
+    .floor-card {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+    }
+
+    .floor-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 8px 32px rgba(201, 149, 26, 0.08);
+      border-color: rgba(201, 149, 26, 0.2);
+    }
+
+    .floor-card.active {
+      border-color: var(--gold);
+      background: rgba(201, 149, 26, 0.1);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 24px rgba(201, 149, 26, 0.15);
+      border-left: 4px solid var(--gold);
+    }
+
+    .floor-card.locked {
+      opacity: 0.45;
+    }
+    .floor-card.locked:hover {
+      opacity: 0.7;
+    }
+
+    .floor-number {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 2.25rem;
+      color: rgba(245, 240, 230, 0.15);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .floor-card.active .floor-number {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 8px rgba(201, 149, 26, 0.3));
+    }
+
+    .floor-info h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: #F5F0E6;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .floor-info p {
+      font-size: 0.8125rem;
+      color: rgba(245, 240, 230, 0.5);
+      line-height: 1.5;
+    }
+
+    .floor-card.locked .floor-info h3 {
+      color: rgba(245, 240, 230, 0.4);
+    }
+
+    .floor-card.locked .floor-info p {
+      color: rgba(245, 240, 230, 0.25);
+    }
+
+    .floor-status {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .floor-status.locked {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(245, 240, 230, 0.3);
+    }
+
+    .floor-status.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: white;
+      box-shadow: 0 2px 8px rgba(201, 149, 26, 0.3);
+    }
+
+    /* Ground line at bottom */
+    .tower-ground {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-left: 80px;
+    }
+    .tower-ground-line {
+      flex: 1;
+      height: 1px;
+      background: var(--surface-border);
+    }
+    .tower-ground-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-faint);
+    }
+
+    @media (max-width: 600px) {
+      .floor-card { grid-template-columns: 50px 1fr auto; gap: 12px; padding: 16px; }
+      .floor-number { font-size: 1.75rem; }
+      .hotel-tower::before { left: 24px; }
+      .floor-info p { display: none; }
+    }
+
+    /* --- VIDEO PLAYER SECTION --- */
+    .video-player-section {
+      background: var(--bg-warm);
+      padding: 80px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-player-section .eyebrow { color: var(--gold-bright); }
+    .video-player-section .section-title { color: #F5F0E6; }
+    .video-player-section .video-player-label { color: rgba(245, 240, 230, 0.5); }
+
+    .video-player-card {
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0E0D0B;
+      aspect-ratio: 16 / 9;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 16px 60px rgba(14, 13, 11, 0.18);
+      transition: all 0.4s ease;
+    }
+
+    .video-player-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 70px rgba(14, 13, 11, 0.24);
+    }
+
+    .video-player-card:hover .play-btn {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 12px rgba(226, 175, 46, 0.15);
+    }
+
+    .video-player-bg-text {
+      position: absolute;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(4rem, 10vw, 8rem);
+      color: rgba(255, 255, 255, 0.03);
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .play-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 8px rgba(226, 175, 46, 0.1);
+      transition: all 0.35s ease;
+      z-index: 1;
+    }
+
+    .play-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+      margin-left: 4px;
+    }
+
+    .video-player-label {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* --- STEPS SECTION --- */
+    .steps-section {
+      background: var(--bg-warm);
+      padding: 100px 0;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 20px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--surface-shadow-lg);
+      border-color: var(--gold-border);
+    }
+
+    .step-number {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 3.5rem;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--text-faint);
+      margin-bottom: 16px;
+      transition: color 0.35s ease;
+    }
+
+    .step-card:hover .step-number {
+      color: var(--gold);
+    }
+
+    .step-card h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* --- FEATURES (VIDEO 2) --- */
+    .features-section {
+      padding: 100px 0;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .features-section .video-overlay {
+      background: rgba(10, 9, 7, 0.60);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 52px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 32px 24px 28px;
+      transition: all 0.35s ease;
+    }
+
+    .feature-card:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(226, 175, 46, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.55;
+    }
+
+    /* --- TESTIMONIALS --- */
+    .testimonials-section {
+      background: var(--bg);
+      padding: 100px 0;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 20px;
+      padding: 32px 28px 28px;
+      transition: all 0.35s ease;
+    }
+
+    .testimonial-card:hover {
+      box-shadow: var(--surface-shadow-lg);
+      transform: translateY(-3px);
+      border-color: var(--gold-border);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
+    .testimonial-quote {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--surface-border);
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bg), var(--gold));
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* --- FAQ --- */
+    .faq-section {
+      background: var(--bg-warm);
+      padding: 100px 0;
+    }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 48px auto 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      background: none;
+      border: none;
+      gap: 16px;
+      transition: color 0.2s ease;
+    }
+
+    .faq-question:hover {
+      color: var(--gold-dark);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-section);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--gold-bg-2);
+      color: var(--gold-dark);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 0 22px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* --- CTA FINAL (VIDEO 3) --- */
+    .cta-final {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cta-final .video-overlay {
+      background: rgba(10, 9, 7, 0.58);
+    }
+
+    .cta-final-content {
+      text-align: center;
+      padding: 100px 24px;
+      max-width: 750px;
+    }
+
+    .cta-final-title {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 24px;
+    }
+
+    .cta-final-title .gold-text {
+      background: linear-gradient(135deg, #F5D782, #E2AF2E, #C9951A, #F5D782);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s ease infinite;
+    }
+
+    .cta-final-sub {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 24px;
+      font-weight: 500;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      background: var(--bg);
+      padding: 48px 0 36px;
+      border-top: 1px solid var(--surface-border);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .footer-brand-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 0.7rem;
+    }
+
+    .footer-copy {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    /* --- SCROLL ANIMATIONS --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+    .reveal-delay-6 { transition-delay: 0.6s; }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .nav-floating {
+        padding: 8px 8px 8px 14px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 16px;
+      }
+
+      .floors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 8vw, 3.5rem);
+      }
+
+      .hotel-section,
+      .video-player-section,
+      .steps-section,
+      .testimonials-section,
+      .faq-section {
+        padding: 72px 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="nav-floating" id="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">E</div>
+      <span>L'Empire</span>
+    </div>
+    <div class="nav-links">
+      <a href="#hotel">Parcours</a>
+      <a href="#features">Programme</a>
+      <a href="#testimonials">Resultats</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <button class="nav-cta" onclick="document.getElementById('cta-final').scrollIntoView({behavior:'smooth'})">
+      Rejoindre <span class="arrow">&rarr;</span>
+    </button>
+  </nav>
+
+  <!-- ============ HERO — VIDEO 1 ============ -->
+  <section class="hero video-section" id="hero">
+    <video autoplay muted loop playsinline>
+      <source src="palace-hero.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <div class="section-content hero-content">
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Accompagnement structure &middot; 6 mois
+      </div>
+
+      <h1 class="hero-title reveal reveal-delay-1">
+        Le Palais de<br><span class="gold-text">l'Empire.</span>
+      </h1>
+
+      <p class="hero-subtitle reveal reveal-delay-2">
+        Un programme en 5 etages pour passer de "je sais pas quoi faire de ma vie" a "j'ai lance mon business et je fais des ventes."
+      </p>
+
+      <div class="hero-buttons reveal reveal-delay-3">
+        <a href="#cta-final" class="btn btn-gold btn-lg">
+          Candidater maintenant <span class="arrow">&rarr;</span>
+        </a>
+        <a href="#video-pres" class="btn btn-outline btn-lg">
+          Voir la video
+        </a>
+      </div>
+
+      <div class="hero-social-proof reveal reveal-delay-4">
+        <div class="hero-avatars">
+          <span>R</span>
+          <span>Y</span>
+          <span>A</span>
+          <span>M</span>
+          <span>L</span>
+        </div>
+        <span class="hero-social-text"><strong>22+ membres</strong> actifs dans l'Empire</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GOLD DIVIDER ============ -->
+  <div class="gold-divider"></div>
+
+  <!-- ============ MEMBERS CAROUSEL (Atrakt-style) ============ -->
+  <section class="members-carousel-section">
+    <div class="carousel-title-group">
+      <p class="eyebrow reveal">Les bâtisseurs</p>
+      <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px;">Ils construisent leur empire.</h2>
+    </div>
+
+    <!-- ROW 1 — scrolls left -->
+    <div class="carousel-row-wrapper">
+      <div class="carousel-row scroll-left">
+        <!-- Set 1 -->
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0D3320, #1A6B40);">
+            <div class="member-banner-text">SMMA · Gestion réseaux sociaux<br>pour restaurants</div>
+            <span class="member-banner-stat">Closing 2400€</span>
+            <div class="member-card-avatar">R</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Rémi</div>
+            <div class="member-card-role">SMMA · 4 mois dans L'Empire</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A1408, #3D2E10);">
+            <div class="member-banner-text">Création de SAS sur mesure<br>pour PME</div>
+            <span class="member-banner-stat">1500€/client</span>
+            <div class="member-card-avatar">A</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Alex</div>
+            <div class="member-card-role">SAS · 3 mois dans L'Empire</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A0A2E, #3D1A6B);">
+            <div class="member-banner-text">Gestion réseaux sociaux<br>Niche anime & manga</div>
+            <span class="member-banner-stat">Objectif : Japon</span>
+            <div class="member-card-avatar">Y</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Yanis</div>
+            <div class="member-card-role">Réseaux sociaux · 2 mois</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0A1A2E, #1A3D6B);">
+            <div class="member-banner-text">Publicités Meta & Google<br>pour e-commerce</div>
+            <span class="member-banner-stat">1er RDV bientôt</span>
+            <div class="member-card-avatar">M</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Marc</div>
+            <div class="member-card-role">Ads · 7 semaines</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #2E1A0A, #6B3D1A);">
+            <div class="member-banner-text">Consulting business<br>pour artisans locaux</div>
+            <span class="member-banner-stat">WHY validé</span>
+            <div class="member-card-avatar">L</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Léo</div>
+            <div class="member-card-role">Consulting · 6 semaines</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <!-- Set 2 (duplicate) -->
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0D3320, #1A6B40);">
+            <div class="member-banner-text">SMMA · Gestion réseaux sociaux<br>pour restaurants</div>
+            <span class="member-banner-stat">Closing 2400€</span>
+            <div class="member-card-avatar">R</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Rémi</div>
+            <div class="member-card-role">SMMA · 4 mois dans L'Empire</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A1408, #3D2E10);">
+            <div class="member-banner-text">Création de SAS sur mesure<br>pour PME</div>
+            <span class="member-banner-stat">1500€/client</span>
+            <div class="member-card-avatar">A</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Alex</div>
+            <div class="member-card-role">SAS · 3 mois dans L'Empire</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A0A2E, #3D1A6B);">
+            <div class="member-banner-text">Gestion réseaux sociaux<br>Niche anime & manga</div>
+            <span class="member-banner-stat">Objectif : Japon</span>
+            <div class="member-card-avatar">Y</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Yanis</div>
+            <div class="member-card-role">Réseaux sociaux · 2 mois</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0A1A2E, #1A3D6B);">
+            <div class="member-banner-text">Publicités Meta & Google<br>pour e-commerce</div>
+            <span class="member-banner-stat">1er RDV bientôt</span>
+            <div class="member-card-avatar">M</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Marc</div>
+            <div class="member-card-role">Ads · 7 semaines</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #2E1A0A, #6B3D1A);">
+            <div class="member-banner-text">Consulting business<br>pour artisans locaux</div>
+            <span class="member-banner-stat">WHY validé</span>
+            <div class="member-card-avatar">L</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Léo</div>
+            <div class="member-card-role">Consulting · 6 semaines</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2 — scrolls right (different members) -->
+    <div class="carousel-row-wrapper">
+      <div class="carousel-row scroll-right">
+        <!-- Set 1 -->
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0C0B09, #2A2520);">
+            <div class="member-banner-text">Développeur web & apps<br>Builder de L'Empire</div>
+            <span class="member-banner-stat">Dev · Builder</span>
+            <div class="member-card-avatar">I</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Imade</div>
+            <div class="member-card-role">Développement · Cofondateur tech</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A2E0A, #3D6B1A);">
+            <div class="member-banner-text">En recherche de son WHY<br>Déterminé à avancer</div>
+            <span class="member-banner-stat">Semaine de l'Enfer</span>
+            <div class="member-card-avatar">E</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Eddem</div>
+            <div class="member-card-role">Étage I · 5 semaines</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #2E0A1A, #6B1A3D);">
+            <div class="member-banner-text">Hésite entre site web et SMMA<br>En formation active</div>
+            <span class="member-banner-stat">En exploration</span>
+            <div class="member-card-avatar">Am</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Amine</div>
+            <div class="member-card-role">Web / SMMA · 3 semaines</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0A2E2E, #1A6B6B);">
+            <div class="member-banner-text">Side business en construction<br>Motivation en hausse</div>
+            <span class="member-banner-stat">Side business</span>
+            <div class="member-card-avatar">W</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Wassim</div>
+            <div class="member-card-role">Business · Nouveau membre</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A1A2E, #3D3D6B);">
+            <div class="member-banner-text">Cherche sa direction<br>Prêt à bosser</div>
+            <span class="member-banner-stat">Début du parcours</span>
+            <div class="member-card-avatar">Ax</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Axel</div>
+            <div class="member-card-role">En exploration · Nouveau</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <!-- Set 2 (duplicate) -->
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0C0B09, #2A2520);">
+            <div class="member-banner-text">Développeur web & apps<br>Builder de L'Empire</div>
+            <span class="member-banner-stat">Dev · Builder</span>
+            <div class="member-card-avatar">I</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Imade</div>
+            <div class="member-card-role">Développement · Cofondateur tech</div>
+            <div class="member-card-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A2E0A, #3D6B1A);">
+            <div class="member-banner-text">En recherche de son WHY<br>Déterminé à avancer</div>
+            <span class="member-banner-stat">Semaine de l'Enfer</span>
+            <div class="member-card-avatar">E</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Eddem</div>
+            <div class="member-card-role">Étage I · 5 semaines</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #2E0A1A, #6B1A3D);">
+            <div class="member-banner-text">Hésite entre site web et SMMA<br>En formation active</div>
+            <span class="member-banner-stat">En exploration</span>
+            <div class="member-card-avatar">Am</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Amine</div>
+            <div class="member-card-role">Web / SMMA · 3 semaines</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #0A2E2E, #1A6B6B);">
+            <div class="member-banner-text">Side business en construction<br>Motivation en hausse</div>
+            <span class="member-banner-stat">Side business</span>
+            <div class="member-card-avatar">W</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Wassim</div>
+            <div class="member-card-role">Business · Nouveau membre</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <div class="member-banner" style="background: linear-gradient(135deg, #1A1A2E, #3D3D6B);">
+            <div class="member-banner-text">Cherche sa direction<br>Prêt à bosser</div>
+            <span class="member-banner-stat">Début du parcours</span>
+            <div class="member-card-avatar">Ax</div>
+          </div>
+          <div class="member-card-body">
+            <div class="member-card-name">Axel</div>
+            <div class="member-card-role">En exploration · Nouveau</div>
+            <div class="member-card-stars">★★★★☆</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="corniche"></div>
+
+  <!-- ============ HOTEL — 5 ETAGES ============ -->
+  <section class="hotel-section" id="hotel">
+    <div class="hotel-dual-videos">
+      <video class="hotel-video-left" autoplay muted loop playsinline>
+        <source src="palace-stairs.mp4" type="video/mp4">
+      </video>
+      <video class="hotel-video-right" autoplay muted loop playsinline>
+        <source src="palace-boulder.mp4" type="video/mp4">
+      </video>
+      <div class="hotel-pillar">
+        <div class="pillar-cap-top"></div>
+        <div class="pillar-diamond"></div>
+        <div class="pillar-cap-bottom"></div>
+      </div>
+    </div>
+    <div class="section-overlay"></div>
+    <div class="container">
+      <div class="hotel-title-group">
+        <p class="eyebrow reveal">Le parcours</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px;">
+          L'Hotel &mdash; 5 Etages
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2">
+          Chaque etage se debloque quand tu as prouve que tu merites le suivant. Pas de raccourci, pas de triche.
+        </p>
+      </div>
+
+      <div class="hotel-tower">
+        <!-- Crown ornament at top -->
+        <div class="tower-crown reveal">
+          <svg width="120" height="28" viewBox="0 0 120 28" fill="none">
+            <path d="M10 24 L30 6 L50 24 L60 2 L70 24 L90 6 L110 24" stroke="#C9951A" stroke-width="1.5" opacity="0.4"/>
+            <line x1="0" y1="27" x2="120" y2="27" stroke="#C9951A" stroke-width="1" opacity="0.3"/>
+          </svg>
+        </div>
+
+        <!-- Floor V — TOP (locked) -->
+        <div class="floor-card locked reveal">
+          <div class="floor-number">V</div>
+          <div class="floor-info">
+            <h3>La Finalité</h3>
+            <p>Tu as fait des ventes, tu es autonome. Tu deviens un pilier de L'Empire.</p>
+          </div>
+          <span class="floor-status locked">🔒 Verrouillé</span>
+        </div>
+
+        <!-- Floor IV -->
+        <div class="floor-card locked reveal reveal-delay-1">
+          <div class="floor-number">IV</div>
+          <div class="floor-info">
+            <h3>Optimisation</h3>
+            <p>Routine, prospection multi-canal, conversion. Le cercle vertueux.</p>
+          </div>
+          <span class="floor-status locked">🔒 Verrouillé</span>
+        </div>
+
+        <!-- Floor III -->
+        <div class="floor-card locked reveal reveal-delay-1">
+          <div class="floor-number">III</div>
+          <div class="floor-info">
+            <h3>Compétences & Vente</h3>
+            <p>Apprendre à vendre, prospecter, closer. Le chatbot d'entraînement vit ici.</p>
+          </div>
+          <span class="floor-status locked">🔒 Verrouillé</span>
+        </div>
+
+        <!-- Floor II -->
+        <div class="floor-card locked reveal reveal-delay-2">
+          <div class="floor-number">II</div>
+          <div class="floor-info">
+            <h3>Offre & Business Model</h3>
+            <p>Transformer ton WHY en offre concrète. Quoi vendre, à qui, à quel prix.</p>
+          </div>
+          <span class="floor-status locked">🔒 Verrouillé</span>
+        </div>
+
+        <!-- Floor I -->
+        <div class="floor-card locked reveal reveal-delay-2">
+          <div class="floor-number">I</div>
+          <div class="floor-info">
+            <h3>Le Why</h3>
+            <p>Pourquoi tu te lèves, qui tu veux aider, pourquoi eux. 80% du travail.</p>
+          </div>
+          <span class="floor-status locked">🔒 Verrouillé</span>
+        </div>
+
+        <!-- Floor 0 — BOTTOM (active) -->
+        <div class="floor-card active reveal reveal-delay-3">
+          <div class="floor-number">0</div>
+          <div class="floor-info">
+            <h3>Semaine de l'Enfer</h3>
+            <p>7 jours pour poser tes fondations et prouver que tu es sérieux. Le filtre d'entrée.</p>
+          </div>
+          <span class="floor-status active">Commencer →</span>
+        </div>
+
+        <!-- Ground line -->
+        <div class="tower-ground reveal reveal-delay-3">
+          <span class="tower-ground-label">Entrée</span>
+          <span class="tower-ground-line"></span>
+          <span class="tower-ground-label">Mathéo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="corniche"></div>
+
+  <!-- ============ VIDEO PRESENTATION ============ -->
+  <section class="video-player-section" id="video-pres">
+    <!-- Cadre feuilles tropicales -->
+    <img src="g4.png" alt="" style="position: absolute; top: -40px; left: -60px; width: 320px; transform: rotate(15deg); pointer-events: none; z-index: 2; opacity: 0.85;">
+    <img src="g4.png" alt="" style="position: absolute; top: -40px; right: -60px; width: 320px; transform: rotate(-15deg) scaleX(-1); pointer-events: none; z-index: 2; opacity: 0.85;">
+    <img src="g4.png" alt="" style="position: absolute; bottom: -60px; left: -40px; width: 280px; transform: rotate(170deg); pointer-events: none; z-index: 2; opacity: 0.75;">
+    <img src="g4.png" alt="" style="position: absolute; bottom: -60px; right: -40px; width: 280px; transform: rotate(-170deg) scaleX(-1); pointer-events: none; z-index: 2; opacity: 0.75;">
+    <div class="container" style="position: relative; z-index: 3;">
+      <div class="hotel-title-group">
+        <p class="eyebrow reveal">Presentation</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px;">
+          Decouvre L'Empire en video
+        </h2>
+      </div>
+
+      <div class="video-player-card reveal reveal-delay-2">
+        <span class="video-player-bg-text">EMPIRE</span>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><polygon points="6,3 20,12 6,21"/></svg>
+        </div>
+        <span class="video-player-label">Matheo te presente le programme &middot; 4 min</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- ============ STEPS ============ -->
+  <section class="steps-section" style="position: relative; overflow: hidden; padding: 80px 0 100px;">
+    <img src="columns.png" alt="" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; object-fit: cover; opacity: 0.15; pointer-events: none; z-index: 0; mix-blend-mode: multiply;">
+    <img src="g3.png" alt="" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 1; mix-blend-mode: multiply; opacity: 0.9;">
+    <div class="container" style="position: relative; z-index: 2;">
+      <div class="hotel-title-group">
+        <p class="eyebrow reveal">Comment ca marche</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px;">
+          3 etapes. Zero prise de tete.
+        </h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-number">1</div>
+          <h3>Tu candidates</h3>
+          <p>Remplis le formulaire de candidature. On accepte pas tout le monde &mdash; seulement ceux qui sont prets a bosser.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-1">
+          <div class="step-number">2</div>
+          <h3>Appel de decouverte</h3>
+          <p>30 minutes avec Matheo pour comprendre ou tu en es, definir ton profil et voir si l'Empire est fait pour toi.</p>
+        </div>
+        <div class="step-card reveal reveal-delay-2">
+          <div class="step-number">3</div>
+          <h3>Tu entres dans l'Empire</h3>
+          <p>Acces a l'app, debut de la Semaine de l'Enfer. Ton parcours personnalise commence immediatement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- ============ FEATURES — VIDEO 2 ============ -->
+  <section class="features-section video-section" id="features">
+    <video autoplay muted loop playsinline>
+      <source src="palace-interior.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <div class="section-content container">
+      <div class="hotel-title-group">
+        <p class="eyebrow reveal" style="color: var(--gold-bright);">Le programme</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px; color: #FFFFFF;">
+          Ce qui t'attend a l'interieur
+        </h2>
+        <p class="section-subtitle reveal reveal-delay-2" style="color: rgba(255,255,255,0.6);">
+          Chaque outil se debloque en echange d'une action concrete. Pas de tourisme.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <span class="feature-icon">&#129504;</span>
+          <h3>Questionnaire intelligent</h3>
+          <p>On detecte ton profil parmi 4 archetypes pour adapter tout ton parcours des le jour 1.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <span class="feature-icon">&#128203;</span>
+          <h3>Semaine de l'Enfer</h3>
+          <p>7 jours de missions quotidiennes. Le filtre qui separe les serieux des touristes.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <span class="feature-icon">&#128293;</span>
+          <h3>App de routines</h3>
+          <p>Chaque jour, tes actions a faire. Tu coches, tu progresses, tu debloques la suite.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <span class="feature-icon">&#129302;</span>
+          <h3>Chatbot de vente</h3>
+          <p>Entraine-toi a vendre face a une IA qui simule des vrais prospects. Niveaux de difficulte.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-4">
+          <span class="feature-icon">&#128101;</span>
+          <h3>Communaute</h3>
+          <p>Les Batisseurs : fiches membres, binomes, entraide. Tu n'avances jamais seul.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-5">
+          <span class="feature-icon">&#128222;</span>
+          <h3>Appels avec Matheo</h3>
+          <p>Appels de groupe hebdo + deblocages strategiques individuels. L'humain reste au centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider"></div>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="hotel-title-group">
+        <p class="eyebrow reveal">Resultats</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px;">
+          Ils construisent leur empire
+        </h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Remi -->
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">
+            "Avant j'aimais rien, je trouvais des excuses pour tout. L'Empire m'a force a choisir un truc et a foncer. Resultat : premiere vente SMMA a 2 400 euros en 3 mois."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-name">Remi</div>
+              <div class="testimonial-role">SMMA &middot; 2 400&euro; premiere vente</div>
+            </div>
+          </div>
+        </div>
+        <!-- Yanis -->
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">
+            "Je savais ce que je voulais mais j'avancais pas. Le cadre de l'Empire m'a donne la methode. Aujourd'hui j'ai ma communaute anime et mes premiers revenus en ligne."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">Y</div>
+            <div>
+              <div class="testimonial-name">Yanis</div>
+              <div class="testimonial-role">Communaute Anime &middot; Premiers revenus</div>
+            </div>
+          </div>
+        </div>
+        <!-- Alex -->
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">
+            "J'ai cree ma SAS dans les 2 premiers mois. Le programme m'a appris a prospecter et closer. Premier client signe a 1 500 euros."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">A</div>
+            <div>
+              <div class="testimonial-name">Alex</div>
+              <div class="testimonial-role">SAS &middot; 1 500&euro;/client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="hotel-title-group">
+        <p class="eyebrow reveal">Questions</p>
+        <h2 class="section-title reveal reveal-delay-1" style="margin-top: 12px;">
+          Questions frequentes
+        </h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>C'est quoi exactement L'Empire ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              L'Empire est un programme d'accompagnement business de 6 mois structure en 5 etages. Tu rentres, tu suis un parcours personnalise selon ton profil, et tu avances etage par etage jusqu'a lancer ton business et faire tes premieres ventes. C'est pas une formation en ligne classique &mdash; c'est un systeme complet avec app, routines quotidiennes, communaute et appels avec Matheo.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-1">
+          <button class="faq-question">
+            <span>Je n'ai aucune idee de business, c'est pour moi ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Absolument. 90% des membres arrivent sans projet defini. C'est meme le cas le plus courant (profil "Flou"). La Semaine de l'Enfer et l'Etage I sont justement concus pour t'aider a trouver ton WHY et ta direction. Tu n'as pas besoin d'arriver avec un business plan &mdash; juste avec l'envie de changer les choses.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-2">
+          <button class="faq-question">
+            <span>Combien ca coute ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Le prix est communique lors de l'appel de decouverte avec Matheo. C'est un investissement sur 6 mois avec un accompagnement structure, une app complete, et un acces direct a Matheo. On ne publie pas le tarif en ligne pour garantir que chaque candidat passe par un echange humain avant de s'engager.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-3">
+          <button class="faq-question">
+            <span>C'est quoi la Semaine de l'Enfer ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              C'est tes 7 premiers jours dans l'Empire. Des missions quotidiennes pensees pour poser tes fondations &mdash; mindset, introspection, premiers pas concrets. C'est aussi un filtre : si tu ne la termines pas, tu ne passes pas a la suite. Ca evite les touristes et garantit un groupe de membres reellement investis.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-4">
+          <button class="faq-question">
+            <span>J'ai deja des competences techniques, ca m'apporte quoi ?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Si tu sais deja "faire le truc" mais que tu galeres a vendre, prospecter ou closer, l'Empire est fait pour toi. L'Etage III est entierement dedie a la vente avec un chatbot d'entrainement et la posture "medecin" (tu diagnostiques un probleme, tu ne vends pas). Tu gardes ta competence technique, on t'ajoute la competence commerciale.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL — VIDEO 3 ============ -->
+  <section class="cta-final video-section" id="cta-final">
+    <video autoplay muted loop playsinline>
+      <source src="palace-doors.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <div class="section-content cta-final-content">
+      <h2 class="cta-final-title reveal">
+        Rejoins les 22+ membres qui<br>construisent <span class="gold-text">leur empire</span>
+      </h2>
+
+      <div class="reveal reveal-delay-1">
+        <a href="#" class="btn btn-gold btn-lg" style="font-size: 1.1rem; padding: 18px 48px;">
+          Candidater maintenant <span class="arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <p class="cta-final-sub reveal reveal-delay-2">
+        Accompagnement 6 mois &middot; 18&ndash;25 ans &middot; Places limitees
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-icon">E</div>
+          L'Empire
+        </div>
+        <div class="footer-links">
+          <a href="#">Mentions legales</a>
+          <a href="#">CGV</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer-copy">
+          &copy; 2026 L'Empire. Tous droits reserves.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // --- Intersection Observer: reveal on scroll ---
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length) return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      reveals.forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+
+    // --- Animated stat counters ---
+    (function() {
+      var counters = document.querySelectorAll('.counter');
+      if (!counters.length) return;
+
+      var animated = new Set();
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !animated.has(entry.target)) {
+            animated.add(entry.target);
+            var el = entry.target;
+            var target = parseInt(el.getAttribute('data-target'), 10);
+            var duration = 1500;
+            var start = performance.now();
+
+            function tick(now) {
+              var elapsed = now - start;
+              var progress = Math.min(elapsed / duration, 1);
+              // ease-out cubic
+              var eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.round(eased * target);
+              if (progress < 1) {
+                requestAnimationFrame(tick);
+              } else {
+                el.textContent = target;
+              }
+            }
+
+            requestAnimationFrame(tick);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      counters.forEach(function(c) {
+        observer.observe(c);
+      });
+    })();
+
+    // --- FAQ accordion ---
+    (function() {
+      var questions = document.querySelectorAll('.faq-question');
+      questions.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var item = btn.closest('.faq-item');
+          var wasOpen = item.classList.contains('open');
+
+          // Close all
+          document.querySelectorAll('.faq-item.open').forEach(function(openItem) {
+            openItem.classList.remove('open');
+          });
+
+          // Toggle current
+          if (!wasOpen) {
+            item.classList.add('open');
+          }
+        });
+      });
+    })();
+
+    // --- Navbar scroll state ---
+    (function() {
+      var navbar = document.getElementById('navbar');
+      if (!navbar) return;
+
+      var scrolled = false;
+      window.addEventListener('scroll', function() {
+        var isScrolled = window.scrollY > 80;
+        if (isScrolled !== scrolled) {
+          scrolled = isScrolled;
+          navbar.classList.toggle('scrolled', isScrolled);
+        }
+      }, { passive: true });
+    })();
+
+    // --- Smooth scroll for anchor links ---
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

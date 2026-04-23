@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Devis DEV-2026-001 — CAMBRA Conciergerie</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coral: #E56B6F;
+    --coral-deep: #C53E3E;
+    --coral-soft: #FDF0EF;
+    --cream: #FBF7F0;
+    --ink: #2A1F1F;
+    --muted: #7a6868;
+    --line: #ead9d7;
+  }
+
+  html, body {
+    font-family: 'Helvetica Neue', Arial, -apple-system, sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    background: #e5dfd6;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 22mm 20mm;
+    background: white;
+    margin: 20px auto;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* Watermark logo in background */
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    width: 480px;
+    height: 620px;
+    background: url('cambra-logo.png') center/contain no-repeat;
+    opacity: 0.018;
+    filter: blur(1.5px) grayscale(0.6);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Keep content above watermark */
+  .page > * { position: relative; z-index: 1; }
+
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 210mm;
+      min-height: 297mm;
+    }
+    .no-print { display: none !important; }
+  }
+
+  /* =========== HEADER =========== */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 36px;
+  }
+  .client-logo {
+    width: 90px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(197, 62, 62, 0.25);
+  }
+  .header-center {
+    text-align: center;
+  }
+  .header-center .title {
+    font-size: 11pt;
+    letter-spacing: 8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .header-center .devis-num {
+    font-size: 22pt;
+    font-weight: 300;
+    color: var(--coral-deep);
+    letter-spacing: 2px;
+  }
+  .header-right {
+    text-align: right;
+    font-size: 9pt;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .header-right b { color: var(--ink); font-weight: 600; }
+
+  /* =========== INFO GRID =========== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 36px;
+  }
+  .info-block {
+    padding: 18px 20px;
+    background: var(--cream);
+    border-left: 3px solid var(--coral);
+  }
+  .info-block .info-label {
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--coral-deep);
+    margin-bottom: 10px;
+  }
+  .info-block .company-name {
+    font-weight: 600;
+    font-size: 12pt;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .info-block p {
+    font-size: 9pt;
+    color: #4a3838;
+    margin-bottom: 2px;
+  }
+
+  /* =========== SECTIONS =========== */
+  .sec-title {
+    font-size: 10pt;
+    font-weight: 700;
+    margin: 32px 0 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral-deep);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sec-title::before,
+  .sec-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* =========== OBJECT =========== */
+  .object-text {
+    font-size: 10.5pt;
+    color: #3a2828;
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 20px;
+    margin-bottom: 10px;
+  }
+  .object-text b { color: var(--coral-deep); }
+
+  /* =========== TABLE =========== */
+  table.devis-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+  }
+  table.devis-table thead th {
+    background: var(--ink);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  table.devis-table thead th:last-child { text-align: right; }
+  table.devis-table tbody td {
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 10pt;
+  }
+  table.devis-table tbody td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--coral-deep);
+    font-size: 12pt;
+  }
+  .item-title {
+    font-weight: 600;
+    font-size: 11pt;
+    margin-bottom: 5px;
+    color: var(--ink);
+  }
+  .item-details {
+    font-size: 9pt;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* =========== TOTALS =========== */
+  .totals {
+    margin-left: auto;
+    width: 300px;
+    margin-top: 16px;
+  }
+  .totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    font-size: 10pt;
+    color: #4a3838;
+  }
+  .totals-row.total {
+    background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+    color: white;
+    padding: 16px 20px;
+    font-size: 13pt;
+    font-weight: 600;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 14px rgba(197, 62, 62, 0.25);
+  }
+  .tva-note {
+    font-size: 7.5pt;
+    color: var(--muted);
+    font-style: italic;
+    text-align: right;
+    margin-top: 8px;
+  }
+
+  /* =========== PAYMENT =========== */
+  .payment-schedule {
+    background: var(--coral-soft);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-top: 24px;
+  }
+  .payment-schedule h3 {
+    font-size: 9pt;
+    margin-bottom: 12px;
+    color: var(--coral-deep);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+  .payment-schedule .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 9.5pt;
+  }
+  .payment-schedule .row b { font-weight: 600; color: var(--coral-deep); }
+  .payment-note {
+    font-size: 8pt;
+    color: var(--muted);
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* =========== WHAT'S INCLUDED =========== */
+  .included-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .included-card {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+  }
+  .included-card h4 {
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--coral-deep);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .included-card p {
+    font-size: 9pt;
+    color: #4a3838;
+    line-height: 1.55;
+  }
+
+  /* =========== TERMS =========== */
+  .terms {
+    margin-top: 30px;
+    font-size: 8.5pt;
+    color: #4a3838;
+    line-height: 1.65;
+    column-count: 2;
+    column-gap: 24px;
+  }
+  .terms p {
+    margin-bottom: 8px;
+    break-inside: avoid;
+  }
+  .terms b { color: var(--coral-deep); }
+
+  /* =========== SIGNATURES =========== */
+  .signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 36px;
+    page-break-inside: avoid;
+  }
+  .sig-box {
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--coral);
+    padding: 20px;
+    min-height: 120px;
+    background: var(--cream);
+  }
+  .sig-box .sig-label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--coral-deep);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .sig-box .sig-name {
+    font-weight: 600;
+    font-size: 10.5pt;
+    margin-bottom: 2px;
+    color: var(--ink);
+  }
+  .sig-box .sig-mention {
+    font-size: 8.5pt;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .sig-box .sig-date {
+    margin-top: 30px;
+    font-size: 8pt;
+    color: var(--muted);
+  }
+
+  /* =========== FOOTER =========== */
+  .doc-footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 7.5pt;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .doc-footer b { color: var(--ink); }
+
+  /* =========== PRINT BUTTON =========== */
+  .print-bar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+  }
+  .print-btn {
+    background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+    color: white;
+    border: none;
+    padding: 14px 26px;
+    font-size: 10pt;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: transform 0.2s;
+    border-radius: 100px;
+    box-shadow: 0 6px 20px rgba(197, 62, 62, 0.4);
+  }
+  .print-btn:hover { transform: translateY(-2px); }
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <button class="print-btn" onclick="window.print()">Enregistrer en PDF</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+
+  <div class="header">
+    <img src="cambra-logo.png" alt="CAMBRA" class="client-logo">
+    <div class="header-center">
+      <div class="title">Devis</div>
+      <div class="devis-num">N° 2026-001</div>
+    </div>
+    <div class="header-right">
+      <b>Émis le</b> 23 avril 2026<br>
+      <b>Validité</b> 30 jours<br>
+      <b>Livraison</b> 7 jours ouvrés
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-block">
+      <div class="info-label">Prestataire</div>
+      <div class="company-name">Imadeddine Bellil</div>
+      <p>Conception & développement web</p>
+      <p>41 Allée du Souvenir Français</p>
+      <p>38450 Vif, France</p>
+      <p style="margin-top:8px;">imade.bellil38@gmail.com</p>
+      <p style="margin-top:8px; font-size:8pt; color:var(--muted);">SIRET 991 338 443 00013 · RCS Grenoble</p>
+    </div>
+    <div class="info-block">
+      <div class="info-label">Client</div>
+      <div class="company-name">CAMBRA Conciergerie</div>
+      <p>3 Avenue Jean Rieux</p>
+      <p>31500 Toulouse, France</p>
+      <p style="margin-top:8px;">+33 6 84 10 78 07</p>
+      <p>contact@cambra.fr</p>
+      <p style="margin-top:8px; font-size:8pt; color:var(--muted); font-style:italic;">Conciergerie privée · Location courte durée</p>
+    </div>
+  </div>
+
+  <div class="sec-title">Objet</div>
+  <p class="object-text">
+    Création d'un <b>site web professionnel complet</b> pour CAMBRA Conciergerie.<br>
+    Design sur-mesure, contenu vidéo premium, animations haut de gamme et optimisation du référencement Google.
+  </p>
+
+  <div class="sec-title">Prestation</div>
+
+  <table class="devis-table">
+    <thead>
+      <tr>
+        <th style="width: 70%;">Désignation</th>
+        <th style="width: 30%;">Montant</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="item-title">Site web CAMBRA — prestation complète</div>
+          <div class="item-details">
+            Conception, design, développement, intégration,<br>
+            5 vidéos IA, référencement SEO, hébergement et mise en ligne.
+          </div>
+        </td>
+        <td>690,00 €</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="totals-row">
+      <span>Sous-total</span>
+      <span>690,00 €</span>
+    </div>
+    <div class="totals-row">
+      <span>TVA (non applicable)</span>
+      <span>0,00 €</span>
+    </div>
+    <div class="totals-row total">
+      <span>TOTAL TTC</span>
+      <span>690,00 €</span>
+    </div>
+  </div>
+  <div class="tva-note">
+    TVA non applicable, art. 293 B du CGI (micro-entreprise)
+  </div>
+
+  <div class="payment-schedule">
+    <h3>Modalités de paiement</h3>
+    <div class="row">
+      <span>Acompte à la signature (40 %)</span>
+      <b>276,00 €</b>
+    </div>
+    <div class="row">
+      <span>Solde à la mise en ligne (60 %)</span>
+      <b>414,00 €</b>
+    </div>
+    <p class="payment-note">
+      Paiement par virement bancaire. Coordonnées communiquées à la signature du devis.
+    </p>
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+
+  <div class="sec-title">Ce qui est inclus</div>
+
+  <div class="included-grid">
+
+    <div class="included-card">
+      <h4>Design & Identité</h4>
+      <p>Site one-page sur-mesure aux couleurs de la marque CAMBRA. Intégration du logo, typographie premium, ambiance "conciergerie privée".</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Contenu vidéo (IA)</h4>
+      <p>5 vidéos générées sur-mesure : hero, intérieur cinématique, accueil voyageur, préparation pro, vue aérienne de Toulouse.</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Animations premium</h4>
+      <p>Effets au scroll, parallax, compteurs animés, boutons magnétiques, tilt 3D, zoom galerie. 100 % responsive mobile / tablette.</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Référencement Google (SEO)</h4>
+      <p>Optimisation SEO locale Toulouse complète pour apparaître en 1ère page sur « conciergerie Toulouse », « gestion Airbnb Toulouse ».</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Sécurité & Hébergement</h4>
+      <p>Certificat SSL, hébergement sécurisé européen, nom de domaine .fr, sauvegardes automatiques, conformité RGPD. Tout inclus 1 an.</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Analytics & Suivi</h4>
+      <p>Google Analytics 4, Search Console, Google My Business. Rapport de performance livré à la mise en ligne.</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Formation & Support</h4>
+      <p>Formation de 30 min en visio pour modifier le contenu seule. 2 révisions incluses. Support par email pendant 30 jours.</p>
+    </div>
+
+    <div class="included-card">
+      <h4>Livraison</h4>
+      <p>Mise en ligne sous 7 jours ouvrés après validation de la maquette. Site fonctionnel, référencé, prêt à recevoir des clients.</p>
+    </div>
+
+  </div>
+
+  <div class="sec-title">Conditions générales</div>
+
+  <div class="terms">
+    <p><b>Validité.</b> Le présent devis est valable 30 jours à compter de sa date d'émission.</p>
+    <p><b>Acceptation.</b> La signature du devis avec la mention « Bon pour accord » vaut acceptation. L'acompte de 40 % est dû à la signature.</p>
+    <p><b>Délais.</b> Le délai de 7 jours ouvrés court à compter de la réception de l'acompte et de la validation de la maquette.</p>
+    <p><b>Révisions.</b> 2 rounds inclus. Révision supplémentaire facturée 50 € / heure.</p>
+    <p><b>Propriété.</b> Le site devient propriété du Client après paiement intégral. Le Prestataire peut le présenter dans son portfolio.</p>
+    <p><b>Renouvellement.</b> Hébergement et domaine offerts la 1ère année. Renouvellement annuel aux tarifs en vigueur.</p>
+    <p><b>Garantie.</b> 30 jours de support email après mise en ligne pour corrections de bugs.</p>
+    <p><b>Litige.</b> Compétence exclusive du Tribunal de Commerce de Grenoble.</p>
+  </div>
+
+  <div class="signatures">
+    <div class="sig-box">
+      <div class="sig-label">Le Prestataire</div>
+      <div class="sig-name">Imadeddine Bellil</div>
+      <div class="sig-mention">Entrepreneur individuel</div>
+      <div class="sig-date">Date et signature :</div>
+    </div>
+    <div class="sig-box">
+      <div class="sig-label">Le Client</div>
+      <div class="sig-name">CAMBRA Conciergerie</div>
+      <div class="sig-mention">« Bon pour accord »</div>
+      <div class="sig-date">Date et signature :</div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    <b>Imadeddine Bellil</b> — SIRET 991 338 443 00013 — RCS Grenoble<br>
+    41 Allée du Souvenir Français, 38450 Vif — imade.bellil38@gmail.com<br>
+    Devis N° 2026-001 · TVA non applicable, art. 293 B du CGI
+  </div>
+
+</div>
+
+</body>
+</html>

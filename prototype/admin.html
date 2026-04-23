@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Console Admin</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.admin { min-height: 100vh; }
+
+.admin-topbar {
+  background: var(--ink-2);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.admin-badge {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--gold);
+  background: rgba(200, 164, 76, 0.05);
+  margin-left: var(--s-3);
+}
+
+.admin-hero {
+  padding: var(--s-7) 0 var(--s-6);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.admin-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-7);
+  align-items: end;
+}
+
+.admin-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.admin-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.admin-title {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: 400;
+  color: var(--bone);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: var(--s-3);
+}
+
+.admin-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.admin-subtitle {
+  font-style: italic;
+  font-family: var(--display);
+  color: var(--bone-mute);
+  font-size: 1rem;
+}
+
+.admin-time {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.admin-time strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+
+/* === KPIs === */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (max-width: 1000px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+.kpi {
+  padding: var(--s-6) var(--s-6);
+  border-right: 1px solid var(--hairline);
+  position: relative;
+}
+
+.kpi:last-child { border-right: none; }
+
+.kpi-label {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+.kpi-value {
+  font-family: var(--display);
+  font-size: 2.75rem;
+  color: var(--bone);
+  line-height: 1;
+  margin-bottom: var(--s-2);
+}
+
+.kpi-value .small {
+  font-size: 0.5em;
+  color: var(--bone-mute);
+}
+
+.kpi-trend {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--sage);
+  letter-spacing: 0.05em;
+}
+
+.kpi-trend.warn { color: var(--rust); }
+.kpi-trend.neutral { color: var(--bone-mute); }
+
+/* === Alerts === */
+.alerts-section {
+  padding: var(--s-7) 0 var(--s-3);
+}
+
+.alerts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+@media (max-width: 1000px) {
+  .alerts-row { grid-template-columns: 1fr; }
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--rust);
+}
+
+.alert-warn {
+  border-left-color: var(--gold);
+}
+
+.alert-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--rust);
+}
+
+.alert-warn .alert-icon { color: var(--gold); }
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-size: 0.875rem;
+  color: var(--bone);
+  margin-bottom: var(--s-2);
+  font-weight: 600;
+}
+
+.alert-desc {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  line-height: 1.5;
+}
+
+.alert-cta {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--gold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.alert-cta:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* === Members table === */
+.table-section {
+  padding: var(--s-7) 0 var(--s-9);
+}
+
+.table-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s-5);
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.table-filters {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.table-filter {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.table-filter:hover { color: var(--bone); border-color: var(--hairline-strong); }
+.table-filter.active { color: var(--gold); border-color: var(--gold); background: rgba(200, 164, 76, 0.05); }
+
+.members-table {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.table-head {
+  display: grid;
+  grid-template-columns: 50px 1.6fr 1.2fr 1.2fr 0.8fr 100px 80px;
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--hairline-strong);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--ink-2);
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 50px 1.6fr 1.2fr 1.2fr 0.8fr 100px 80px;
+  padding: var(--s-4) var(--s-5);
+  border-bottom: 1px solid var(--hairline);
+  align-items: center;
+  font-size: 0.8125rem;
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.table-row:hover { background: var(--surface-2); }
+.table-row:last-child { border-bottom: none; }
+
+.table-row.warn { background: rgba(181, 97, 74, 0.04); }
+.table-row.warn:hover { background: rgba(181, 97, 74, 0.08); }
+
+.cell-num {
+  font-family: var(--mono);
+  color: var(--bone-mute);
+  font-size: 0.75rem;
+}
+
+.cell-member {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.cell-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 1px solid var(--hairline-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 0.875rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.cell-name {
+  font-weight: 600;
+  color: var(--bone);
+  margin-bottom: 1px;
+}
+
+.cell-handle {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.05em;
+}
+
+.cell-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.cell-stage-name {
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--bone);
+  letter-spacing: -0.005em;
+}
+
+.cell-stage-bar {
+  height: 2px;
+  background: var(--hairline);
+  position: relative;
+  width: 100px;
+}
+
+.cell-stage-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+.cell-profile {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--hairline);
+  display: inline-block;
+  width: fit-content;
+}
+
+.cell-active {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+}
+
+.cell-active.green { color: var(--sage); }
+.cell-active.warn { color: var(--rust); }
+
+.cell-status {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid;
+}
+
+.cell-status.ok { color: var(--sage); border-color: var(--sage-dim); }
+.cell-status.warn { color: var(--rust); border-color: var(--rust-dim); }
+.cell-status.idle { color: var(--bone-mute); border-color: var(--hairline-strong); }
+
+.cell-action {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.cell-action:hover { text-decoration: underline; }
+
+@media (max-width: 1100px) {
+  .table-head, .table-row {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+  }
+  .table-head { display: none; }
+}
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 900px) {
+  .admin-hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+
+  .admin-time {
+    text-align: left;
+  }
+
+  .kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi {
+    padding: var(--s-4);
+  }
+
+  .kpi:nth-child(2) {
+    border-right: none;
+  }
+
+  .kpi-value {
+    font-size: 2rem;
+  }
+
+  .alerts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .alert {
+    flex-wrap: wrap;
+  }
+
+  .alert-cta {
+    margin-top: var(--s-3);
+    width: 100%;
+    text-align: center;
+  }
+
+  .table-head {
+    display: none;
+  }
+
+  .table-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-5);
+    position: relative;
+  }
+
+  .table-row .cell-num::before { content: 'N\B0  '; color: var(--bone-mute); }
+  .table-row .cell-active::before { content: 'Activite\A0 : '; font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone-mute); }
+  .table-row .cell-action {
+    text-align: left;
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .table-section {
+    padding-bottom: calc(var(--s-9) + 60px);
+  }
+
+  .admin-hero {
+    padding: var(--s-5) 0 var(--s-4);
+  }
+
+  .table-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<div class="admin shell">
+
+  <header class="topbar admin-topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div class="brand-name">L'Empire</div>
+          <span class="admin-badge">Console Admin</span>
+        </div>
+        <nav class="topbar-nav">
+          <a href="#" class="active">Vue d'ensemble</a>
+          <a href="#">Membres</a>
+          <a href="#">Contenu</a>
+          <a href="#">Paramètres</a>
+        </nav>
+        <div class="topbar-user">
+          <span class="label" style="color: var(--gold);">Mathéo</span>
+          <div class="avatar">M</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="admin-hero">
+    <div class="container">
+      <div class="admin-hero-inner">
+        <div>
+          <div class="admin-eyebrow fade-up">Console de pilotage</div>
+          <h1 class="admin-title fade-up delay-1">
+            Bonjour <em>Mathéo</em>.
+          </h1>
+          <p class="admin-subtitle fade-up delay-2">
+            Voici l'état de l'Empire ce matin. Trois choses méritent ton attention.
+          </p>
+        </div>
+        <div class="admin-time fade-in delay-2">
+          Lundi 06 Avril 2026<br>
+          <strong>09:42</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="kpi-row">
+    <div class="kpi fade-up delay-2">
+      <div class="kpi-label">Membres actifs</div>
+      <div class="kpi-value">42</div>
+      <div class="kpi-trend">↑ 03 cette semaine</div>
+    </div>
+    <div class="kpi fade-up delay-3">
+      <div class="kpi-label">En Semaine de l'Enfer</div>
+      <div class="kpi-value">06</div>
+      <div class="kpi-trend neutral">2 sortent dimanche</div>
+    </div>
+    <div class="kpi fade-up delay-3">
+      <div class="kpi-label">Bloqués &gt; 7 jours</div>
+      <div class="kpi-value">04</div>
+      <div class="kpi-trend warn">↑ 02 vs semaine dernière</div>
+    </div>
+    <div class="kpi fade-up delay-4">
+      <div class="kpi-label">Ventes des membres</div>
+      <div class="kpi-value">€81k <span class="small">/ 2026</span></div>
+      <div class="kpi-trend">↑ €12k ce mois</div>
+    </div>
+  </div>
+
+  <section class="alerts-section">
+    <div class="container">
+      <div class="admin-eyebrow fade-up">Trois choses qui méritent ton attention</div>
+
+      <div class="alerts-row">
+
+        <div class="alert fade-up delay-2">
+          <div class="alert-icon">!</div>
+          <div class="alert-content">
+            <div class="alert-title">Eddem est bloqué à l'Étage I depuis 11 jours</div>
+            <p class="alert-desc">Aucune connexion depuis 4 jours. Le module mindset est terminé mais l'exercice WHY n'a jamais été soumis. Risque de décrochage élevé.</p>
+          </div>
+          <button class="alert-cta">Le contacter</button>
+        </div>
+
+        <div class="alert alert-warn fade-up delay-2">
+          <div class="alert-icon">★</div>
+          <div class="alert-content">
+            <div class="alert-title">2 appels de sortie dimanche</div>
+            <p class="alert-desc">Imade (042) et Lucas (041) terminent leur Semaine de l'Enfer. Tu dois bloquer 2 créneaux de 30 min dimanche pour les appels de validation.</p>
+          </div>
+          <button class="alert-cta">Réserver les créneaux</button>
+        </div>
+
+        <div class="alert fade-up delay-3">
+          <div class="alert-icon">!</div>
+          <div class="alert-content">
+            <div class="alert-title">Yanis n'a pas fait d'appel depuis 6 jours</div>
+            <p class="alert-desc">Étage III, déjà 1 vente, mais routine de prospection arrêtée depuis lundi dernier. Habituellement actif tous les jours.</p>
+          </div>
+          <button class="alert-cta">Lui pousser un msg</button>
+        </div>
+
+        <div class="alert alert-warn fade-up delay-3">
+          <div class="alert-icon">●</div>
+          <div class="alert-content">
+            <div class="alert-title">Nouveau membre — Imade (042)</div>
+            <p class="alert-desc">Profil&nbsp;: Ambitieux. A complété le formulaire ce matin. Semaine de l'Enfer — Jour 1. Première impression&nbsp;: motivé, déjà coché 1 action sur 3.</p>
+          </div>
+          <button class="alert-cta">Voir le profil</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="table-section">
+    <div class="container">
+      <div class="table-header-row fade-up">
+        <div>
+          <div class="admin-eyebrow">Tous les membres</div>
+          <h2 style="font-family: var(--display); font-size: 1.75rem; color: var(--bone); margin-top: var(--s-2);">Vue d'ensemble — 42 personnes</h2>
+        </div>
+        <div class="table-filters">
+          <button class="table-filter active">Tous</button>
+          <button class="table-filter">Actifs</button>
+          <button class="table-filter">Enfer</button>
+          <button class="table-filter">Bloqués</button>
+          <button class="table-filter">Experts</button>
+        </div>
+      </div>
+
+      <div class="members-table fade-up delay-1">
+        <div class="table-head">
+          <div>N°</div>
+          <div>Membre</div>
+          <div>Étage</div>
+          <div>Profil</div>
+          <div>Dern. activité</div>
+          <div style="text-align: center;">Statut</div>
+          <div></div>
+        </div>
+
+        <div class="table-row warn">
+          <div class="cell-num">027</div>
+          <div class="cell-member">
+            <div class="cell-avatar">E</div>
+            <div>
+              <div class="cell-name">Eddem</div>
+              <div class="cell-handle">5 sem. dans l'Empire</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage I</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.18);"></div></div>
+          </div>
+          <div><span class="cell-profile">Flou</span></div>
+          <div class="cell-active warn">il y a 4 jours</div>
+          <div class="cell-status warn">Bloqué</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">042</div>
+          <div class="cell-member">
+            <div class="cell-avatar" style="border-color: var(--gold);">I</div>
+            <div>
+              <div class="cell-name">Imade</div>
+              <div class="cell-handle">Aujourd'hui · nouveau</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Enfer — J1</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.14);"></div></div>
+          </div>
+          <div><span class="cell-profile">Ambitieux</span></div>
+          <div class="cell-active green">en ligne</div>
+          <div class="cell-status ok">Actif</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">003</div>
+          <div class="cell-member">
+            <div class="cell-avatar">R</div>
+            <div>
+              <div class="cell-name">Rémi</div>
+              <div class="cell-handle">4 mois · Expert</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage V</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.92);"></div></div>
+          </div>
+          <div><span class="cell-profile" style="border-color: var(--gold); color: var(--gold);">Expert</span></div>
+          <div class="cell-active green">il y a 2h</div>
+          <div class="cell-status ok">Actif</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row warn">
+          <div class="cell-num">014</div>
+          <div class="cell-member">
+            <div class="cell-avatar">Y</div>
+            <div>
+              <div class="cell-name">Yanis</div>
+              <div class="cell-handle">2 mois · 1 vente</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage III</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.55);"></div></div>
+          </div>
+          <div><span class="cell-profile">Ambitieux</span></div>
+          <div class="cell-active warn">il y a 6 jours</div>
+          <div class="cell-status warn">Inactif</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">008</div>
+          <div class="cell-member">
+            <div class="cell-avatar">A</div>
+            <div>
+              <div class="cell-name">Alex</div>
+              <div class="cell-handle">3 mois · Expert</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage IV</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.78);"></div></div>
+          </div>
+          <div><span class="cell-profile" style="border-color: var(--gold); color: var(--gold);">Expert</span></div>
+          <div class="cell-active green">en ligne</div>
+          <div class="cell-status ok">Actif</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">019</div>
+          <div class="cell-member">
+            <div class="cell-avatar">M</div>
+            <div>
+              <div class="cell-name">Marc</div>
+              <div class="cell-handle">7 sem. · Pubs Meta</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage III</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.42);"></div></div>
+          </div>
+          <div><span class="cell-profile">Technicien</span></div>
+          <div class="cell-active green">il y a 1h</div>
+          <div class="cell-status ok">Actif</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">023</div>
+          <div class="cell-member">
+            <div class="cell-avatar">L</div>
+            <div>
+              <div class="cell-name">Léo</div>
+              <div class="cell-handle">6 sem. · Consulting</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage II</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.35);"></div></div>
+          </div>
+          <div><span class="cell-profile">Ambitieux</span></div>
+          <div class="cell-active green">il y a 5h</div>
+          <div class="cell-status ok">Actif</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">035</div>
+          <div class="cell-member">
+            <div class="cell-avatar">A</div>
+            <div>
+              <div class="cell-name">Amine</div>
+              <div class="cell-handle">3 sem. · Hésitant</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Étage I</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(0.22);"></div></div>
+          </div>
+          <div><span class="cell-profile">Branleur motivé</span></div>
+          <div class="cell-active">il y a 1j</div>
+          <div class="cell-status idle">Tiède</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell-num">041</div>
+          <div class="cell-member">
+            <div class="cell-avatar">L</div>
+            <div>
+              <div class="cell-name">Lucas</div>
+              <div class="cell-handle">7 jours · Enfer — J7</div>
+            </div>
+          </div>
+          <div class="cell-stage">
+            <span class="cell-stage-name">Enfer — J7</span>
+            <div class="cell-stage-bar"><div class="cell-stage-bar-fill" style="transform: scaleX(1);"></div></div>
+          </div>
+          <div><span class="cell-profile">Technicien</span></div>
+          <div class="cell-active green">il y a 30 min</div>
+          <div class="cell-status ok">À valider</div>
+          <div class="cell-action">Ouvrir →</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="dashboard.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9635;</span>
+      Hotel
+    </a>
+    <a href="stage.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#128293;</span>
+      Enfer
+    </a>
+    <a href="community.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9679;&#9679;</span>
+      Membres
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9654;</span>
+      School
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9776;</span>
+      Plus
+    </a>
+  </div>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

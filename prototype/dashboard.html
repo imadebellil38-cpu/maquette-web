@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — L'Hôtel</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.dashboard {
+  min-height: 100vh;
+}
+
+/* Layout: 3 columns — left rail / hotel center / right panel */
+.dash-main {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  min-height: calc(100vh - 73px);
+}
+
+@media (max-width: 1200px) {
+  .dash-main { grid-template-columns: 240px 1fr 280px; }
+}
+
+@media (max-width: 1000px) {
+  .dash-main {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .dash-left { display: none; }
+  .dash-right { border-left: none; border-top: 1px solid var(--hairline); }
+  .dash-center { padding: var(--s-5) var(--s-4); }
+  .hotel-title { font-size: 1.75rem; }
+  .hotel-subtitle { font-size: 0.875rem; margin-bottom: var(--s-5); }
+  .hotel-eyebrow { font-size: 0.5625rem; margin-bottom: var(--s-2); }
+
+  /* Compact floors on mobile */
+  .floor { grid-template-columns: 48px 1fr auto; gap: var(--s-3); padding: var(--s-4); }
+  .floor-num { font-size: 2rem; }
+  .floor-name { font-size: 1.125rem; }
+  .floor-desc { font-size: 0.75rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .floor-meta { display: none; }
+  .floor-status { min-width: auto; }
+  .floor-status-tag { font-size: 0.5625rem; padding: 2px 6px; }
+  .floor-progress-mini { font-size: 1.125rem; }
+
+  /* Mobile member strip (replaces left rail) */
+  .mobile-member-strip {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--hairline);
+    background: var(--ink-2);
+  }
+  .mobile-member-strip .avatar { width: 32px; height: 32px; font-size: 0.75rem; }
+  .mobile-member-strip .name { font-family: var(--display); font-size: 1rem; color: var(--bone); }
+  .mobile-member-strip .progress-mini {
+    margin-left: auto;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    color: var(--gold);
+  }
+
+  /* Right panel compact */
+  .dash-right { padding: var(--s-5) var(--s-4); gap: var(--s-5); }
+  .panel-title { font-size: 1rem; }
+  .today-item { font-size: 0.75rem; }
+
+  /* Crown decoration smaller */
+  .hotel-crown svg { width: 120px; }
+}
+
+/* === LEFT RAIL — Member info === */
+.dash-left {
+  border-right: 1px solid var(--hairline);
+  padding: var(--s-7) var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-7);
+}
+
+.member-card {
+  text-align: center;
+  padding: var(--s-5) 0 var(--s-6);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.member-avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--s-4);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--gold);
+  position: relative;
+}
+
+.member-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--hairline-gold);
+  border-radius: 50%;
+}
+
+.member-name {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--bone);
+  margin-bottom: var(--s-2);
+  letter-spacing: -0.01em;
+}
+
+.member-title {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.member-meta {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  margin-top: var(--s-3);
+}
+
+.global-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.global-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.global-progress-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.global-progress-value {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  color: var(--gold);
+}
+
+.global-progress-bar {
+  height: 2px;
+  background: var(--hairline);
+  position: relative;
+}
+
+.global-progress-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 14%;
+  background: var(--gold);
+}
+
+.global-progress-detail {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  line-height: 1.5;
+}
+
+.global-progress-detail strong {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.quick-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.quick-nav-title {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+.quick-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s-3) var(--s-4);
+  font-size: 0.8125rem;
+  color: var(--bone-dim);
+  transition: all 0.2s ease;
+  border-left: 1px solid transparent;
+}
+
+.quick-nav-item:hover {
+  color: var(--bone);
+  background: var(--surface);
+  border-left-color: var(--gold);
+}
+
+.quick-nav-item.locked {
+  color: var(--bone-faint);
+}
+
+.quick-nav-item.locked:hover {
+  color: var(--bone-mute);
+  border-left-color: var(--bone-faint);
+}
+
+.quick-nav-icon {
+  font-size: 0.875rem;
+  opacity: 0.6;
+}
+
+/* === CENTER — THE HOTEL === */
+.dash-center {
+  padding: var(--s-7) var(--s-7);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-center::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(200, 164, 76, 0.04), transparent 70%);
+  pointer-events: none;
+}
+
+.hotel-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.hotel-eyebrow::before, .hotel-eyebrow::after {
+  content: '';
+  height: 1px;
+  background: var(--gold);
+  flex: 1;
+  max-width: 80px;
+}
+
+.hotel-title {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  text-align: center;
+  color: var(--bone);
+  margin-bottom: var(--s-2);
+  letter-spacing: -0.02em;
+}
+
+.hotel-subtitle {
+  text-align: center;
+  font-style: italic;
+  font-family: var(--display);
+  color: var(--bone-mute);
+  margin-bottom: var(--s-7);
+  font-size: 1rem;
+}
+
+.hotel {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Each floor */
+.floor {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: var(--s-5);
+  align-items: center;
+  padding: var(--s-5) var(--s-6);
+  border: 1px solid var(--hairline);
+  margin-bottom: -1px;
+  background: var(--surface);
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.floor:hover {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
+}
+
+.floor-locked {
+  opacity: 0.55;
+}
+
+.floor-locked:hover {
+  opacity: 0.85;
+}
+
+.floor-active {
+  border-color: var(--gold);
+  background: linear-gradient(90deg, rgba(200, 164, 76, 0.08), rgba(200, 164, 76, 0.02));
+  z-index: 2;
+}
+
+.floor-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: var(--gold);
+}
+
+.floor-completed {
+  border-color: var(--sage-dim);
+}
+
+.floor-completed::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: var(--sage);
+}
+
+.floor-num {
+  font-family: var(--display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--bone-faint);
+  text-align: center;
+}
+
+.floor-active .floor-num {
+  color: var(--gold);
+}
+
+.floor-completed .floor-num {
+  color: var(--sage);
+}
+
+.floor-content {
+  min-width: 0;
+}
+
+.floor-name {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--bone);
+  margin-bottom: var(--s-2);
+  letter-spacing: -0.01em;
+}
+
+.floor-locked .floor-name {
+  color: var(--bone-mute);
+}
+
+.floor-desc {
+  font-size: 0.8125rem;
+  color: var(--bone-mute);
+  line-height: 1.5;
+  max-width: 380px;
+}
+
+.floor-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-3);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-faint);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.floor-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  min-width: 100px;
+}
+
+.floor-status-tag {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--hairline-strong);
+  color: var(--bone-mute);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.floor-active .floor-status-tag {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200, 164, 76, 0.06);
+}
+
+.floor-completed .floor-status-tag {
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+.floor-progress-mini {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--bone-mute);
+  line-height: 1;
+}
+
+.floor-active .floor-progress-mini {
+  color: var(--gold);
+}
+
+.floor-completed .floor-progress-mini {
+  color: var(--sage);
+}
+
+.lock-svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+/* Crown / penthouse decoration above floor 5 */
+.hotel-crown {
+  text-align: center;
+  margin-bottom: var(--s-3);
+}
+
+.hotel-crown svg {
+  display: block;
+  margin: 0 auto;
+  opacity: 0.5;
+}
+
+/* Ground line */
+.hotel-ground {
+  display: flex;
+  align-items: center;
+  margin-top: var(--s-4);
+  gap: var(--s-3);
+}
+
+.hotel-ground-line {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+.hotel-ground-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* === RIGHT PANEL — Today === */
+.dash-right {
+  border-left: 1px solid var(--hairline);
+  padding: var(--s-7) var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.panel-title {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--bone);
+  margin-bottom: var(--s-1);
+}
+
+.panel-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+
+.today-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.today-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.8125rem;
+}
+
+.today-item:last-child { border-bottom: none; }
+
+.today-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--hairline-strong);
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+}
+
+.today-checkbox.done {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.today-checkbox.done::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.today-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.today-task {
+  color: var(--bone-dim);
+  margin-bottom: 2px;
+}
+
+.today-checkbox.done + .today-content .today-task {
+  color: var(--bone-faint);
+  text-decoration: line-through;
+}
+
+.today-meta {
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.today-add {
+  margin-top: var(--s-4);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--s-2) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  cursor: pointer;
+}
+
+.today-add:hover { color: var(--gold); }
+
+/* Streak / habit module */
+.habit-mini {
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--s-6);
+  margin-top: var(--s-3);
+}
+
+.habit-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.habit-day {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  position: relative;
+}
+
+.habit-day.done {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.habit-day.today {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.habit-day.future {
+  opacity: 0.4;
+}
+
+.habit-streak-info {
+  margin-top: var(--s-4);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.habit-streak-info .num {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+
+.habit-streak-info .label-mini {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Mathéo message card */
+.matheo-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline-gold);
+  padding: var(--s-5);
+  position: relative;
+}
+
+.matheo-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+
+.matheo-card-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 0.75rem;
+  color: var(--gold);
+}
+
+.matheo-card-name {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.matheo-card-quote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.875rem;
+  color: var(--bone-dim);
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<div class="dashboard shell">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div class="brand-name">L'Empire</div>
+        </div>
+        <nav class="topbar-nav">
+          <a href="dashboard.html" class="active">L'Hôtel</a>
+          <a href="community.html">Membres</a>
+          <a href="#">School</a>
+          <a href="#">Routines</a>
+        </nav>
+        <div class="topbar-user">
+          <span class="label" style="color: var(--bone-dim);">042</span>
+          <div class="avatar">I</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile member strip (visible only on mobile) -->
+  <div class="mobile-member-strip" style="display: none;">
+    <div class="avatar">I</div>
+    <div class="name">Imade</div>
+    <div style="font-size: 0.625rem; font-family: var(--mono); color: var(--bone-mute); letter-spacing: 0.1em; text-transform: uppercase;">Semaine de l'Enfer · J1</div>
+    <div class="progress-mini">14%</div>
+  </div>
+
+  <!-- Main 3-column layout -->
+  <div class="dash-main">
+
+    <!-- LEFT RAIL -->
+    <aside class="dash-left">
+      <div class="member-card fade-up">
+        <div class="member-avatar">I</div>
+        <div class="member-name">Imade</div>
+        <div class="member-title">Membre № 042</div>
+        <div class="member-meta">Entré le 06 Avril 2026 · Profil&nbsp;: Ambitieux</div>
+      </div>
+
+      <div class="global-progress fade-up delay-1">
+        <div class="global-progress-header">
+          <span class="global-progress-label">Avancement</span>
+          <span class="global-progress-value">14%</span>
+        </div>
+        <div class="global-progress-bar"></div>
+        <p class="global-progress-detail">
+          Vous êtes en <strong>Semaine de l'Enfer</strong>. Étage 1 dans <strong>5 jours</strong> si rythme tenu.
+        </p>
+      </div>
+
+      <div class="quick-nav fade-up delay-2">
+        <div class="quick-nav-title">Accès rapide</div>
+        <a class="quick-nav-item" href="stage.html">
+          <span>→ Semaine de l'Enfer (en cours)</span>
+          <span class="quick-nav-icon">●</span>
+        </a>
+        <a class="quick-nav-item locked" href="#">
+          <span>Étage I — Le Why</span>
+          <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+        </a>
+        <a class="quick-nav-item locked" href="#">
+          <span>Étage II — Offre</span>
+          <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+        </a>
+        <a class="quick-nav-item locked" href="#">
+          <span>Étage III — Compétences</span>
+          <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+        </a>
+        <a class="quick-nav-item locked" href="#">
+          <span>Étage IV — Optimisation</span>
+          <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+        </a>
+        <a class="quick-nav-item locked" href="#">
+          <span>Étage V — Finalité</span>
+          <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- CENTER — THE HOTEL -->
+    <main class="dash-center">
+      <div class="hotel-eyebrow fade-up">L'HÔTEL — VUE EN COUPE</div>
+      <h1 class="hotel-title fade-up delay-1">Votre parcours</h1>
+      <p class="hotel-subtitle fade-up delay-1">— cinq étages, une semaine de l'enfer. Aucun ascenseur.</p>
+
+      <div class="hotel">
+
+        <div class="hotel-crown fade-in delay-2">
+          <svg width="180" height="32" viewBox="0 0 180 32" fill="none">
+            <path d="M10 28 L40 8 L70 28 L90 4 L110 28 L140 8 L170 28" stroke="#C8A44C" stroke-width="0.8" opacity="0.6"/>
+            <line x1="0" y1="30" x2="180" y2="30" stroke="#C8A44C" stroke-width="0.5"/>
+          </svg>
+        </div>
+
+        <!-- Floor V -->
+        <div class="floor floor-locked fade-up delay-2">
+          <div class="floor-num">V</div>
+          <div class="floor-content">
+            <div class="floor-name">La Finalité</div>
+            <div class="floor-desc">Vous avez fait des ventes. Vous êtes autonome. Vous devenez un pilier de L'Empire.</div>
+            <div class="floor-meta">
+              <span>OBJECTIF&nbsp;: AUTONOMIE</span>
+              <span>·</span>
+              <span>DÉBLOQUE&nbsp;: STATUT EXPERT</span>
+            </div>
+          </div>
+          <div class="floor-status">
+            <div class="floor-status-tag">
+              <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+              Verrouillé
+            </div>
+            <div class="floor-progress-mini">0%</div>
+          </div>
+        </div>
+
+        <!-- Floor IV -->
+        <div class="floor floor-locked fade-up delay-3">
+          <div class="floor-num">IV</div>
+          <div class="floor-content">
+            <div class="floor-name">Optimisation</div>
+            <div class="floor-desc">Routine, prospection multi-canal, taux de conversion. Vous entrez dans le cercle vertueux.</div>
+            <div class="floor-meta">
+              <span>4 SEMAINES MIN.</span>
+              <span>·</span>
+              <span>DÉBLOQUE&nbsp;: APP ROUTINES</span>
+            </div>
+          </div>
+          <div class="floor-status">
+            <div class="floor-status-tag">
+              <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+              Verrouillé
+            </div>
+            <div class="floor-progress-mini">0%</div>
+          </div>
+        </div>
+
+        <!-- Floor III -->
+        <div class="floor floor-locked fade-up delay-3">
+          <div class="floor-num">III</div>
+          <div class="floor-content">
+            <div class="floor-name">Compétences &amp; Entraînement</div>
+            <div class="floor-desc">Apprendre à vendre, prospecter, closer. Le chatbot d'entraînement vous attend ici.</div>
+            <div class="floor-meta">
+              <span>3 SEMAINES MIN.</span>
+              <span>·</span>
+              <span>DÉBLOQUE&nbsp;: CHATBOT VENTE</span>
+            </div>
+          </div>
+          <div class="floor-status">
+            <div class="floor-status-tag">
+              <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+              Verrouillé
+            </div>
+            <div class="floor-progress-mini">0%</div>
+          </div>
+        </div>
+
+        <!-- Floor II -->
+        <div class="floor floor-locked fade-up delay-4">
+          <div class="floor-num">II</div>
+          <div class="floor-content">
+            <div class="floor-name">Offre &amp; Business Model</div>
+            <div class="floor-desc">Transformer ton WHY en offre concrète. Qu'est-ce que tu vends, à qui, à quel prix.</div>
+            <div class="floor-meta">
+              <span>1 SEMAINE</span>
+              <span>·</span>
+              <span>DÉBLOQUE&nbsp;: TEMPLATES OFFRE</span>
+            </div>
+          </div>
+          <div class="floor-status">
+            <div class="floor-status-tag">
+              <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+              Verrouillé
+            </div>
+            <div class="floor-progress-mini">0%</div>
+          </div>
+        </div>
+
+        <!-- Floor I -->
+        <div class="floor floor-locked fade-up delay-4">
+          <div class="floor-num">I</div>
+          <div class="floor-content">
+            <div class="floor-name">Le Why</div>
+            <div class="floor-desc">Pourquoi tu te lèves, qui tu veux aider, pourquoi eux. 80% du travail.</div>
+            <div class="floor-meta">
+              <span>1 SEMAINE</span>
+              <span>·</span>
+              <span>VALIDÉ PAR MATHÉO</span>
+            </div>
+          </div>
+          <div class="floor-status">
+            <div class="floor-status-tag">
+              <svg class="lock-svg" viewBox="0 0 14 14"><rect x="3" y="6" width="8" height="6"/><path d="M5 6V4a2 2 0 014 0v2"/></svg>
+              Verrouillé
+            </div>
+            <div class="floor-progress-mini">0%</div>
+          </div>
+        </div>
+
+        <!-- Floor 0 - SAS - ACTIVE -->
+        <a href="stage.html" style="text-decoration: none; display: block;">
+          <div class="floor floor-active fade-up delay-5">
+            <div class="floor-num">0</div>
+            <div class="floor-content">
+              <div class="floor-name">Semaine de l'Enfer</div>
+              <div class="floor-desc">7 jours pour poser les fondations. Mindset, WHY, étude de marché, premiers appels. Sortie&nbsp;: appel de validation avec Mathéo.</div>
+              <div class="floor-meta">
+                <span style="color: var(--gold);">EN COURS — JOUR 1 / 7</span>
+                <span>·</span>
+                <span style="color: var(--gold);">PROCHAIN&nbsp;: MODULE MINDSET</span>
+              </div>
+            </div>
+            <div class="floor-status">
+              <div class="floor-status-tag">● En cours</div>
+              <div class="floor-progress-mini">14%</div>
+            </div>
+          </div>
+        </a>
+
+        <div class="hotel-ground fade-in delay-6">
+          <span class="hotel-ground-label">Entrée</span>
+          <span class="hotel-ground-line"></span>
+          <span class="hotel-ground-label">Mathéo</span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="dash-right">
+
+      <div class="fade-up delay-2">
+        <div class="panel-eyebrow">Aujourd'hui — 06 Avril</div>
+        <h3 class="panel-title">Tes 3 actions</h3>
+
+        <div class="today-list">
+          <div class="today-item">
+            <div class="today-checkbox done"></div>
+            <div class="today-content">
+              <div class="today-task">Lire le manifeste de L'Empire</div>
+              <div class="today-meta">10 min · Fait à 09:14</div>
+            </div>
+          </div>
+
+          <div class="today-item">
+            <div class="today-checkbox"></div>
+            <div class="today-content">
+              <div class="today-task">Module Mindset — Vidéo 1/3</div>
+              <div class="today-meta">38 min · School</div>
+            </div>
+          </div>
+
+          <div class="today-item">
+            <div class="today-checkbox"></div>
+            <div class="today-content">
+              <div class="today-task">Premier exercice WHY (journal)</div>
+              <div class="today-meta">25 min · Écrit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="habit-mini fade-up delay-3">
+        <div class="panel-eyebrow">Routine — Avril</div>
+        <h3 class="panel-title">Présence quotidienne</h3>
+
+        <div class="habit-week">
+          <div class="habit-day done">L</div>
+          <div class="habit-day done">M</div>
+          <div class="habit-day done">M</div>
+          <div class="habit-day today">J</div>
+          <div class="habit-day future">V</div>
+          <div class="habit-day future">S</div>
+          <div class="habit-day future">D</div>
+        </div>
+
+        <div class="habit-streak-info">
+          <div>
+            <span class="num">3</span>
+            <span class="label-mini">Jours</span>
+          </div>
+          <div style="text-align: right;">
+            <span class="num">RECRUE</span>
+            <span class="label-mini">Rang actuel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="matheo-card fade-up delay-4">
+        <div class="matheo-card-header">
+          <div class="matheo-card-avatar">M</div>
+          <div class="matheo-card-name">Mathéo · 06 Avril</div>
+        </div>
+        <p class="matheo-card-quote">
+          Première journée. Personne ne te demande d'être brillant. On te demande juste d'être là. Et de cocher les 3 trucs.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="dashboard.html" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">▣</span>
+      Hôtel
+    </a>
+    <a href="stage.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">🔥</span>
+      Enfer
+    </a>
+    <a href="community.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">●●</span>
+      Membres
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">▶</span>
+      School
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">☰</span>
+      Plus
+    </a>
+  </div>
+</nav>
+
+<script src="app.js"></script>
+<script>
+// Show mobile-only elements
+if (window.innerWidth <= 1000) {
+  document.querySelector('.mobile-member-strip').style.display = 'flex';
+}
+window.addEventListener('resize', () => {
+  const strip = document.querySelector('.mobile-member-strip');
+  strip.style.display = window.innerWidth <= 1000 ? 'flex' : 'none';
+});
+</script>
+</body>
+</html>

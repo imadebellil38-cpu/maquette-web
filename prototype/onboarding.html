@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Orientation</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.onboarding {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ob-header {
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--s-5) 0;
+}
+
+.ob-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ob-progress-area {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  flex: 1;
+  max-width: 480px;
+  margin: 0 var(--s-8);
+}
+
+.ob-counter {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.ob-progress-bar {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.onboarding-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ob-back {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: var(--s-2) var(--s-3);
+  transition: color 0.2s ease;
+}
+
+.ob-back:hover { color: var(--bone); }
+
+.ob-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: var(--s-7) 0;
+  position: relative;
+}
+
+.ob-main::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--hairline-strong), transparent);
+  transform: translateX(-50%);
+  opacity: 0.5;
+}
+
+.ob-question-block {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--s-6);
+}
+
+.q-step { display: none; }
+.q-step.active { display: block; }
+
+.q-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-5);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.q-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.q-title {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  margin-bottom: var(--s-4);
+}
+
+.q-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.q-helper {
+  font-size: 0.9375rem;
+  color: var(--bone-mute);
+  margin-bottom: var(--s-7);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-bottom: var(--s-7);
+}
+
+.q-option {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  position: relative;
+}
+
+.q-option:hover {
+  background: var(--surface-2);
+  border-color: var(--hairline-strong);
+  transform: translateX(4px);
+}
+
+.q-option.selected {
+  border-color: var(--gold);
+  background: rgba(200, 164, 76, 0.06);
+}
+
+.q-option-mark {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--hairline-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 0.875rem;
+  color: var(--bone-mute);
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.q-option:hover .q-option-mark {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.q-option.selected .q-option-mark {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.q-option-content {
+  flex: 1;
+}
+
+.q-option-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bone);
+  margin-bottom: var(--s-1);
+  letter-spacing: -0.01em;
+}
+
+.q-option-desc {
+  font-size: 0.8125rem;
+  color: var(--bone-mute);
+  line-height: 1.5;
+}
+
+.q-option-arrow {
+  color: var(--bone-faint);
+  transition: all 0.25s ease;
+  font-size: 1.25rem;
+}
+
+.q-option:hover .q-option-arrow {
+  color: var(--gold);
+  transform: translateX(4px);
+}
+
+/* Slider question */
+.q-slider {
+  margin-bottom: var(--s-7);
+}
+
+.q-slider-track {
+  position: relative;
+  height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.q-slider-line {
+  width: 100%;
+  height: 1px;
+  background: var(--hairline-strong);
+  position: relative;
+}
+
+.q-slider-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 65%;
+  background: var(--gold);
+}
+
+.q-slider-thumb {
+  position: absolute;
+  left: 65%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.q-slider-thumb::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.q-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--s-4);
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.q-slider-value {
+  text-align: center;
+  margin-top: var(--s-4);
+  font-family: var(--display);
+  font-size: 2.5rem;
+  color: var(--gold);
+}
+
+.q-slider-value-label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: var(--s-1);
+}
+
+/* Action footer */
+.ob-footer {
+  padding: var(--s-6) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.ob-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+
+.ob-hint {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  font-family: var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ob-hint kbd {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  margin: 0 2px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-dim);
+}
+
+/* Side decorations */
+.ob-side-marks {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.ob-side-marks.left { left: 0; }
+.ob-side-marks.right { right: 0; }
+
+.ob-side-mark {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-faint);
+  letter-spacing: 0.15em;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  .ob-side-marks { display: none; }
+  .ob-progress-area { margin: 0 var(--s-4); }
+
+  .q-title {
+    font-size: 1.75rem;
+  }
+
+  .q-option {
+    padding: var(--s-4);
+  }
+
+  .q-option-desc {
+    font-size: 0.75rem;
+  }
+
+  .ob-question-block {
+    padding: 0 var(--s-4);
+  }
+
+  .ob-footer-inner {
+    flex-direction: column;
+    gap: var(--s-4);
+    align-items: stretch;
+  }
+
+  .ob-hint {
+    text-align: center;
+  }
+
+  .ob-header-inner {
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .ob-back {
+    font-size: 0.6875rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<div class="onboarding shell">
+
+  <header class="ob-header">
+    <div class="container">
+      <div class="ob-header-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div class="brand-name">L'Empire</div>
+        </div>
+
+        <div class="ob-progress-area">
+          <span class="ob-counter onboarding-counter">03 / 12</span>
+          <div class="ob-progress-bar">
+            <div class="onboarding-progress-fill" style="transform: scaleX(0.25);"></div>
+          </div>
+        </div>
+
+        <button class="ob-back">← Quitter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ob-main">
+    <div class="ob-side-marks left">
+      <span class="ob-side-mark">FORMULAIRE D'ORIENTATION</span>
+    </div>
+    <div class="ob-side-marks right">
+      <span class="ob-side-mark">SECTION I — PROFIL</span>
+    </div>
+
+    <div class="ob-question-block">
+
+      <div class="q-step active fade-up">
+        <div class="q-eyebrow">Question 03</div>
+        <h1 class="q-title">
+          Si tu devais être <em>brutalement honnête</em>,<br>
+          où tu en es vraiment&nbsp;?
+        </h1>
+        <p class="q-helper">
+          Pas la version que tu donnes à tes amis. Pas celle de tes posts Instagram.
+          La vraie. Celle qu'on va prendre comme point de départ pour construire la suite.
+        </p>
+
+        <div class="q-options">
+
+          <button class="q-option fade-up delay-1">
+            <span class="q-option-mark">A</span>
+            <div class="q-option-content">
+              <div class="q-option-title">Je suis dans le flou complet</div>
+              <div class="q-option-desc">Pas de projet, pas de direction. Je sais juste que je veux pas finir comme tout le monde.</div>
+            </div>
+            <span class="q-option-arrow">→</span>
+          </button>
+
+          <button class="q-option selected fade-up delay-2">
+            <span class="q-option-mark">B</span>
+            <div class="q-option-content">
+              <div class="q-option-title">J'ai une idée mais zéro méthode</div>
+              <div class="q-option-desc">Je sais ce que j'aimerais faire, mais je tourne en rond. J'avance pas, j'ai pas de cadre.</div>
+            </div>
+            <span class="q-option-arrow">→</span>
+          </button>
+
+          <button class="q-option fade-up delay-3">
+            <span class="q-option-mark">C</span>
+            <div class="q-option-content">
+              <div class="q-option-title">J'ai la méthode mais pas les clients</div>
+              <div class="q-option-desc">Je sais faire le truc techniquement, mais je galère à vendre, à prospecter, à closer.</div>
+            </div>
+            <span class="q-option-arrow">→</span>
+          </button>
+
+          <button class="q-option fade-up delay-4">
+            <span class="q-option-mark">D</span>
+            <div class="q-option-content">
+              <div class="q-option-title">Je sais tout, je fais rien</div>
+              <div class="q-option-desc">J'ai consommé 100 formations. Je connais la théorie par cœur. Le passage à l'action c'est ça mon mur.</div>
+            </div>
+            <span class="q-option-arrow">→</span>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="ob-footer">
+    <div class="container">
+      <div class="ob-footer-inner">
+        <span class="ob-hint">Mathéo lira chaque réponse personnellement.</span>
+        <a href="profile-result.html" class="btn btn-gold">
+          Continuer
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

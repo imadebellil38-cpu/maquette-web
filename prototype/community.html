@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Les Membres</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.community { min-height: 100vh; }
+
+.community-hero {
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--s-8) 0 var(--s-7);
+}
+
+.community-hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-6);
+  align-items: end;
+}
+
+.community-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-4);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.community-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.community-title {
+  font-family: var(--display);
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  font-weight: 400;
+  color: var(--bone);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin-bottom: var(--s-4);
+}
+
+.community-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.community-lede {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--bone-dim);
+  max-width: 540px;
+}
+
+.community-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--s-7);
+  text-align: right;
+}
+
+.community-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.community-stat-num {
+  font-family: var(--display);
+  font-size: 2.75rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.community-stat-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: var(--s-2);
+}
+
+/* Filter bar */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-5) 0;
+  border-bottom: 1px solid var(--hairline);
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--hairline);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.filter-pill:hover {
+  border-color: var(--hairline-strong);
+  color: var(--bone);
+}
+
+.filter-pill.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200, 164, 76, 0.05);
+}
+
+.filter-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--hairline);
+  margin: 0 var(--s-2);
+}
+
+.filter-search {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  font-size: 0.8125rem;
+  color: var(--bone-dim);
+  min-width: 240px;
+}
+
+.filter-search input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--bone);
+  outline: none;
+  font-family: inherit;
+}
+
+.filter-search input::placeholder { color: var(--bone-mute); }
+
+.filter-search-icon {
+  color: var(--bone-mute);
+  font-size: 0.75rem;
+}
+
+/* Members grid */
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s-4);
+  padding: var(--s-7) 0 var(--s-9);
+}
+
+.member {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  padding: var(--s-5);
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.member:hover {
+  border-color: var(--hairline-strong);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.member-expert {
+  border-color: var(--hairline-gold);
+  background: linear-gradient(180deg, var(--surface), rgba(200, 164, 76, 0.03));
+}
+
+.member-expert::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.member-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+
+.member-avatar-card {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+  border: 1px solid var(--hairline-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.member-expert .member-avatar-card {
+  border-color: var(--gold);
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name-card {
+  font-family: var(--display);
+  font-size: 1.375rem;
+  color: var(--bone);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--s-1);
+}
+
+.member-handle {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+}
+
+.member-badge {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--hairline);
+}
+
+.member-expert .member-badge {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200, 164, 76, 0.05);
+}
+
+.member-bio {
+  font-size: 0.8125rem;
+  color: var(--bone-dim);
+  line-height: 1.55;
+  margin-bottom: var(--s-4);
+  min-height: 60px;
+}
+
+.member-meta {
+  display: flex;
+  gap: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.member-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.member-meta-item .num {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  color: var(--gold);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.member-floor-indicator {
+  display: flex;
+  gap: 3px;
+  margin-top: var(--s-3);
+  align-items: center;
+}
+
+.floor-tick {
+  flex: 1;
+  height: 2px;
+  background: var(--hairline);
+}
+
+.floor-tick.done { background: var(--gold); }
+.floor-tick.current { background: var(--gold); position: relative; }
+.floor-tick.current::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translateX(-50%);
+}
+
+.member-floor-label {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-left: var(--s-2);
+}
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 900px) {
+  .community-hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .community-stats {
+    text-align: left;
+    gap: var(--s-5);
+  }
+
+  .community-stat-num {
+    font-size: 2rem;
+  }
+
+  .filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--s-3);
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+  }
+
+  .filter-search {
+    margin-left: 0;
+    width: 100%;
+    min-width: unset;
+    flex-shrink: 0;
+  }
+
+  .members-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .community-hero {
+    padding: var(--s-5) 0 var(--s-5);
+  }
+
+  .members-grid {
+    padding: var(--s-5) 0 calc(var(--s-9) + 60px);
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<div class="community shell">
+
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div class="brand-name">L'Empire</div>
+        </div>
+        <nav class="topbar-nav">
+          <a href="dashboard.html">L'Hôtel</a>
+          <a href="community.html" class="active">Membres</a>
+          <a href="#">School</a>
+          <a href="#">Routines</a>
+        </nav>
+        <div class="topbar-user">
+          <span class="label" style="color: var(--bone-dim);">042</span>
+          <div class="avatar">I</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="community-hero">
+    <div class="container">
+      <div class="community-hero-inner">
+        <div>
+          <div class="community-eyebrow fade-up">Le réseau</div>
+          <h1 class="community-title fade-up delay-1">
+            Les <em>Bâtisseurs</em><br>de l'Empire.
+          </h1>
+          <p class="community-lede fade-up delay-2">
+            Vous n'êtes pas seul à monter les étages. Voici ceux qui marchent à côté de vous,
+            ou quelques pas devant.
+          </p>
+        </div>
+        <div class="community-stats">
+          <div class="community-stat fade-up delay-2">
+            <div class="community-stat-num">42</div>
+            <div class="community-stat-label">Membres actifs</div>
+          </div>
+          <div class="community-stat fade-up delay-3">
+            <div class="community-stat-num">07</div>
+            <div class="community-stat-label">Experts</div>
+          </div>
+          <div class="community-stat fade-up delay-3">
+            <div class="community-stat-num">€81k</div>
+            <div class="community-stat-label">Vendus en 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="filters fade-up delay-2">
+      <button class="filter-pill active">Tous</button>
+      <button class="filter-pill">Enfer</button>
+      <button class="filter-pill">Étage I</button>
+      <button class="filter-pill">Étage II</button>
+      <button class="filter-pill">Étage III</button>
+      <button class="filter-pill">Étage IV</button>
+      <button class="filter-pill">Experts</button>
+      <div class="filter-divider"></div>
+      <button class="filter-pill">Ambitieux</button>
+      <button class="filter-pill">Technicien</button>
+      <button class="filter-pill">Flou</button>
+      <div class="filter-search">
+        <span class="filter-search-icon">⌕</span>
+        <input type="text" placeholder="Chercher un membre, un projet…">
+      </div>
+    </div>
+
+    <div class="members-grid">
+
+      <!-- Expert / advanced member -->
+      <div class="member member-expert fade-up delay-1">
+        <div class="member-header">
+          <div class="member-avatar-card">R</div>
+          <div class="member-info">
+            <div class="member-name-card">Rémi</div>
+            <div class="member-handle">N° 003 · entré il y a 4 mois</div>
+          </div>
+          <div class="member-badge">Expert</div>
+        </div>
+        <p class="member-bio">
+          SMMA spécialisé restauration. Closing à 2400€ il y a deux semaines après une étude de marché bien posée. Disponible pour mentorer.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <span class="member-floor-label">Étage V</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">12</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">87j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">EMP.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member member-expert fade-up delay-1">
+        <div class="member-header">
+          <div class="member-avatar-card">A</div>
+          <div class="member-info">
+            <div class="member-name-card">Alex</div>
+            <div class="member-handle">N° 008 · entré il y a 3 mois</div>
+          </div>
+          <div class="member-badge">Expert</div>
+        </div>
+        <p class="member-bio">
+          Création de SAS sur mesure pour PME. Premier client à 1500€ après 6 semaines. Construit en ce moment son outil n°2.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label">Étage IV</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">04</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">61j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">GÉN.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member fade-up delay-2">
+        <div class="member-header">
+          <div class="member-avatar-card">Y</div>
+          <div class="member-info">
+            <div class="member-name-card">Yanis</div>
+            <div class="member-handle">N° 014 · entré il y a 2 mois</div>
+          </div>
+          <div class="member-badge">Membre</div>
+        </div>
+        <p class="member-bio">
+          Cible le marché du divertissement japonais (anime, manga). Travaille sur une offre de gestion de réseaux sociaux.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label">Étage III</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">01</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">22j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">GUE.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member fade-up delay-2">
+        <div class="member-header">
+          <div class="member-avatar-card">M</div>
+          <div class="member-info">
+            <div class="member-name-card">Marc</div>
+            <div class="member-handle">N° 019 · entré il y a 7 semaines</div>
+          </div>
+          <div class="member-badge">Membre</div>
+        </div>
+        <p class="member-bio">
+          Pubs Meta pour boutiques e-commerce. Sait déjà coder. Premier rendez-vous client la semaine prochaine.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label">Étage III</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">00</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">15j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">SOL.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member fade-up delay-3">
+        <div class="member-header">
+          <div class="member-avatar-card">L</div>
+          <div class="member-info">
+            <div class="member-name-card">Léo</div>
+            <div class="member-handle">N° 023 · entré il y a 6 semaines</div>
+          </div>
+          <div class="member-badge">Membre</div>
+        </div>
+        <p class="member-bio">
+          Consulting business pour artisans locaux. WHY validé. Construit son offre signature en ce moment.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label">Étage II</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">00</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">19j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">SOL.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member fade-up delay-3">
+        <div class="member-header">
+          <div class="member-avatar-card">E</div>
+          <div class="member-info">
+            <div class="member-name-card">Eddem</div>
+            <div class="member-handle">N° 027 · entré il y a 5 semaines</div>
+          </div>
+          <div class="member-badge">Membre</div>
+        </div>
+        <p class="member-bio">
+          Désco. Cherche encore son why mais y travaille à fond. La routine commence à être en place. Bientôt l'étage I.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label">Étage I</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">00</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">11j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">REC.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member fade-up delay-4">
+        <div class="member-header">
+          <div class="member-avatar-card">A</div>
+          <div class="member-info">
+            <div class="member-name-card">Amine</div>
+            <div class="member-handle">N° 035 · entré il y a 3 semaines</div>
+          </div>
+          <div class="member-badge">Membre</div>
+        </div>
+        <p class="member-bio">
+          Tout juste sorti de la Semaine de l'Enfer. Hésite encore entre site web et SMMA. Conseil&nbsp;: l'étude de marché va trancher.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick done"></div>
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label">Étage I</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">00</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">7j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">REC.</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member fade-up delay-4" style="border-color: var(--gold); background: rgba(200, 164, 76, 0.04);">
+        <div class="member-header">
+          <div class="member-avatar-card" style="border-color: var(--gold);">I</div>
+          <div class="member-info">
+            <div class="member-name-card">Imade <span style="font-style: italic; color: var(--gold); font-size: 0.875rem;">— vous</span></div>
+            <div class="member-handle">N° 042 · entré aujourd'hui</div>
+          </div>
+          <div class="member-badge" style="border-color: var(--gold); color: var(--gold);">Enfer · J1</div>
+        </div>
+        <p class="member-bio">
+          Ambitieux en attente. En Semaine de l'Enfer depuis ce matin. Première mission&nbsp;: poser son why et finir le module mindset.
+        </p>
+        <div class="member-floor-indicator">
+          <div class="floor-tick current"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <div class="floor-tick"></div>
+          <span class="member-floor-label" style="color: var(--gold);">Enfer — J1</span>
+        </div>
+        <div class="member-meta">
+          <div class="member-meta-item">
+            <span class="num">00</span>
+            <span>Ventes</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">1j</span>
+            <span>Streak</span>
+          </div>
+          <div class="member-meta-item">
+            <span class="num">—</span>
+            <span>Rang</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="dashboard.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9635;</span>
+      Hotel
+    </a>
+    <a href="stage.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#128293;</span>
+      Enfer
+    </a>
+    <a href="community.html" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">&#9679;&#9679;</span>
+      Membres
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9654;</span>
+      School
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9776;</span>
+      Plus
+    </a>
+  </div>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

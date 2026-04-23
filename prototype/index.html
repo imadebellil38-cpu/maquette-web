@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Bienvenue</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Landing-specific styles */
+.landing {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+}
+
+@media (max-width: 1000px) {
+  .landing { grid-template-columns: 1fr; }
+}
+
+.landing-left {
+  padding: var(--s-8) var(--s-9);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--hairline);
+  position: relative;
+  z-index: 2;
+}
+
+.landing-right {
+  position: relative;
+  background: var(--ink-2);
+  overflow: hidden;
+}
+
+.landing-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(200, 164, 76, 0.15), transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139, 111, 47, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+}
+
+/* Architectural illustration */
+.hotel-illustration {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-8);
+}
+
+.hotel-svg {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  filter: drop-shadow(0 0 60px rgba(228, 201, 122, 0.12));
+}
+
+.hotel-svg .floor-line { stroke: var(--gold); stroke-width: 0.5; opacity: 0.6; }
+.hotel-svg .floor-fill { fill: var(--gold); opacity: 0.04; }
+.hotel-svg .floor-num { fill: var(--gold); font-family: 'Bodoni Moda', serif; font-size: 14px; opacity: 0.7; }
+.hotel-svg .floor-name { fill: var(--bone-mute); font-family: 'Manrope', sans-serif; font-size: 6px; letter-spacing: 1.5; text-transform: uppercase; }
+.hotel-svg .crown { stroke: var(--gold-bright); stroke-width: 1; fill: none; }
+
+.landing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.landing-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.landing-meta {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+}
+
+.landing-content {
+  max-width: 540px;
+  padding: var(--s-8) 0;
+}
+
+.landing-title {
+  font-family: var(--display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: var(--bone);
+  margin-bottom: var(--s-6);
+}
+
+.landing-title .italic {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.landing-title .small {
+  display: block;
+  font-size: 0.42em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--bone-dim);
+  letter-spacing: 0.02em;
+  margin-top: var(--s-3);
+}
+
+.landing-lede {
+  font-size: 1.0625rem;
+  color: var(--bone-dim);
+  line-height: 1.6;
+  max-width: 460px;
+  margin-bottom: var(--s-7);
+}
+
+.landing-lede strong {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.landing-cta-row {
+  display: flex;
+  gap: var(--s-5);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.landing-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+}
+
+.landing-footer-block {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  line-height: 1.5;
+  max-width: 200px;
+}
+
+.landing-footer-block .label {
+  display: block;
+  margin-bottom: var(--s-2);
+}
+
+.landing-footer-block strong {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+/* Floor previews on right side */
+.floor-preview-list {
+  position: absolute;
+  bottom: var(--s-8);
+  left: var(--s-8);
+  right: var(--s-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  z-index: 2;
+}
+
+.floor-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.75rem;
+}
+
+.floor-preview-num {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--gold);
+  width: 32px;
+}
+
+.floor-preview-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--bone-dim);
+  letter-spacing: 0.05em;
+}
+
+.floor-preview-status {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.floor-preview-status.locked { color: var(--bone-faint); }
+.floor-preview-status.active { color: var(--gold); }
+
+.scroll-indicator {
+  position: absolute;
+  top: var(--s-8);
+  right: var(--s-8);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 900px) {
+  .landing {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-right {
+    display: none;
+  }
+
+  .landing-left {
+    padding: var(--s-5) var(--s-5);
+    border-right: none;
+  }
+
+  .landing-title {
+    font-size: 2.75rem;
+  }
+
+  .landing-content {
+    padding: var(--s-5) 0;
+  }
+
+  .landing-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .landing-footer-block {
+    text-align: left !important;
+  }
+
+  .landing-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .landing-header {
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .landing-meta {
+    font-size: 0.6rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Dev nav (prototype only) -->
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<main class="landing">
+
+  <!-- LEFT — TEXT -->
+  <div class="landing-left">
+
+    <header class="landing-header fade-in delay-1">
+      <div class="brand">
+        <div class="brand-mark">E</div>
+        <div class="brand-name">L'Empire</div>
+      </div>
+      <div class="landing-meta">EST. MMXXVI · MEMBRE №042</div>
+    </header>
+
+    <div class="landing-content">
+      <div class="landing-eyebrow fade-up delay-2">L'accès vient d'être validé</div>
+      <h1 class="landing-title fade-up delay-3">
+        Bienvenue<br>
+        dans <span class="italic">L'Empire</span>.
+        <span class="small">— Vous venez de prendre la décision qui change tout.</span>
+      </h1>
+
+      <p class="landing-lede fade-up delay-4">
+        Pendant les prochaines semaines, vous n'allez pas suivre une formation de plus.
+        Vous allez monter <strong>les cinq étages</strong> d'un hôtel construit pour une
+        seule chose&nbsp;: vous transformer. <em>Méthodiquement. Sans raccourci. Sans pitié.</em>
+      </p>
+
+      <div class="landing-cta-row fade-up delay-5">
+        <a href="onboarding.html" class="btn btn-gold">
+          Entrer dans l'hôtel
+          <span class="arrow">→</span>
+        </a>
+        <button class="btn-line">Voir une visite guidée</button>
+      </div>
+    </div>
+
+    <footer class="landing-footer fade-in delay-6">
+      <div class="landing-footer-block">
+        <span class="label">Votre guide</span>
+        <strong>Mathéo</strong> — fondateur, et accessoirement quelqu'un
+        qui ne lâche personne en chemin.
+      </div>
+      <div class="landing-footer-block" style="text-align: right;">
+        <span class="label">Étape suivante</span>
+        <strong>Le formulaire d'orientation</strong><br>
+        12 questions · 8 minutes
+      </div>
+    </footer>
+  </div>
+
+  <!-- RIGHT — VISUAL -->
+  <div class="landing-right">
+
+    <div class="scroll-indicator fade-in delay-7">
+      <span>Plan de l'hôtel</span>
+      <span class="scroll-indicator-line"></span>
+    </div>
+
+    <div class="hotel-illustration fade-in delay-5">
+      <svg class="hotel-svg" viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Crown / roof ornament -->
+        <path class="crown" d="M70 30 L100 10 L130 30" />
+        <line class="floor-line" x1="60" y1="32" x2="140" y2="32" />
+
+        <!-- Floor 5 - La Finalité -->
+        <rect class="floor-fill" x="60" y="34" width="80" height="44" />
+        <line class="floor-line" x1="60" y1="34" x2="140" y2="34" />
+        <line class="floor-line" x1="60" y1="78" x2="140" y2="78" />
+        <line class="floor-line" x1="60" y1="34" x2="60" y2="78" />
+        <line class="floor-line" x1="140" y1="34" x2="140" y2="78" />
+        <text class="floor-num" x="100" y="58" text-anchor="middle">V</text>
+        <text class="floor-name" x="100" y="70" text-anchor="middle">FINALITÉ</text>
+
+        <!-- Floor 4 - Optimisation -->
+        <rect class="floor-fill" x="60" y="80" width="80" height="44" />
+        <line class="floor-line" x1="60" y1="124" x2="140" y2="124" />
+        <line class="floor-line" x1="60" y1="80" x2="60" y2="124" />
+        <line class="floor-line" x1="140" y1="80" x2="140" y2="124" />
+        <text class="floor-num" x="100" y="104" text-anchor="middle">IV</text>
+        <text class="floor-name" x="100" y="116" text-anchor="middle">OPTIMISATION</text>
+
+        <!-- Floor 3 - Compétences -->
+        <rect class="floor-fill" x="60" y="126" width="80" height="44" />
+        <line class="floor-line" x1="60" y1="170" x2="140" y2="170" />
+        <line class="floor-line" x1="60" y1="126" x2="60" y2="170" />
+        <line class="floor-line" x1="140" y1="126" x2="140" y2="170" />
+        <text class="floor-num" x="100" y="150" text-anchor="middle">III</text>
+        <text class="floor-name" x="100" y="162" text-anchor="middle">COMPÉTENCES</text>
+
+        <!-- Floor 2 - Offre -->
+        <rect class="floor-fill" x="60" y="172" width="80" height="44" />
+        <line class="floor-line" x1="60" y1="216" x2="140" y2="216" />
+        <line class="floor-line" x1="60" y1="172" x2="60" y2="216" />
+        <line class="floor-line" x1="140" y1="172" x2="140" y2="216" />
+        <text class="floor-num" x="100" y="196" text-anchor="middle">II</text>
+        <text class="floor-name" x="100" y="208" text-anchor="middle">OFFRE</text>
+
+        <!-- Floor 1 - Why -->
+        <rect class="floor-fill" x="60" y="218" width="80" height="44" />
+        <line class="floor-line" x1="60" y1="262" x2="140" y2="262" />
+        <line class="floor-line" x1="60" y1="218" x2="60" y2="262" />
+        <line class="floor-line" x1="140" y1="218" x2="140" y2="262" />
+        <text class="floor-num" x="100" y="242" text-anchor="middle">I</text>
+        <text class="floor-name" x="100" y="254" text-anchor="middle">LE WHY</text>
+
+        <!-- Floor 0 - Semaine de l'Enfer (highlighted) -->
+        <rect fill="rgba(228, 201, 122, 0.12)" x="60" y="264" width="80" height="44" />
+        <line class="floor-line" x1="60" y1="308" x2="140" y2="308" stroke-width="1" />
+        <line class="floor-line" x1="60" y1="264" x2="60" y2="308" stroke-width="1" />
+        <line class="floor-line" x1="140" y1="264" x2="140" y2="308" stroke-width="1" />
+        <text class="floor-num" x="100" y="288" text-anchor="middle" style="font-size: 16px; opacity: 1;">0</text>
+        <text class="floor-name" x="100" y="300" text-anchor="middle" style="opacity: 1; fill: var(--gold);">LE SAS</text>
+
+        <!-- Doors / entry -->
+        <line class="floor-line" x1="92" y1="295" x2="92" y2="308" stroke-width="0.5" />
+        <line class="floor-line" x1="108" y1="295" x2="108" y2="308" stroke-width="0.5" />
+
+        <!-- Ground line -->
+        <line x1="40" y1="312" x2="160" y2="312" stroke="#C8A44C" stroke-width="0.5" opacity="0.4" />
+
+        <!-- Decorative columns -->
+        <line class="floor-line" x1="58" y1="32" x2="58" y2="312" stroke-width="0.3" opacity="0.4" />
+        <line class="floor-line" x1="142" y1="32" x2="142" y2="312" stroke-width="0.3" opacity="0.4" />
+      </svg>
+    </div>
+
+    <div class="floor-preview-list">
+      <div class="floor-preview fade-in delay-6">
+        <span class="floor-preview-num">V</span>
+        <span class="floor-preview-name">La Finalité</span>
+        <span class="floor-preview-status locked">Verrouillé</span>
+      </div>
+      <div class="floor-preview fade-in delay-6">
+        <span class="floor-preview-num">IV</span>
+        <span class="floor-preview-name">Optimisation</span>
+        <span class="floor-preview-status locked">Verrouillé</span>
+      </div>
+      <div class="floor-preview fade-in delay-6">
+        <span class="floor-preview-num">III</span>
+        <span class="floor-preview-name">Compétences</span>
+        <span class="floor-preview-status locked">Verrouillé</span>
+      </div>
+      <div class="floor-preview fade-in delay-6">
+        <span class="floor-preview-num">II</span>
+        <span class="floor-preview-name">Offre &amp; Business Model</span>
+        <span class="floor-preview-status locked">Verrouillé</span>
+      </div>
+      <div class="floor-preview fade-in delay-6">
+        <span class="floor-preview-num">I</span>
+        <span class="floor-preview-name">Le Why</span>
+        <span class="floor-preview-status locked">Verrouillé</span>
+      </div>
+      <div class="floor-preview fade-in delay-7">
+        <span class="floor-preview-num" style="color: var(--gold-bright);">0</span>
+        <span class="floor-preview-name" style="color: var(--bone);">Semaine de l'Enfer</span>
+        <span class="floor-preview-status active">À commencer</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

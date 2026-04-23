@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Votre profil</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.result {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-header {
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--s-5) 0;
+}
+
+.result-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.result-step-tag {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.result-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+}
+
+@media (max-width: 1000px) {
+  .result-main { grid-template-columns: 1fr; }
+}
+
+.result-left {
+  padding: var(--s-9) var(--s-9);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.result-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-5);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.result-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.profile-type-label {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--bone-dim);
+  margin-bottom: var(--s-3);
+}
+
+.profile-type-name {
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--bone);
+  margin-bottom: var(--s-6);
+}
+
+.profile-type-name .accent {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.profile-description {
+  font-size: 1.0625rem;
+  color: var(--bone-dim);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: var(--s-7);
+}
+
+.profile-description strong {
+  color: var(--bone);
+  font-weight: 500;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-5);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: var(--s-7);
+  max-width: 520px;
+}
+
+.profile-stat-num {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: var(--s-2);
+}
+
+.profile-stat-label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-cta-row {
+  display: flex;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+.result-right {
+  padding: var(--s-9) var(--s-7);
+  background: var(--ink-2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.result-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(200, 164, 76, 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+.path-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-5);
+}
+
+.path-title {
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--bone);
+  margin-bottom: var(--s-3);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.path-subtitle {
+  font-size: 0.9375rem;
+  color: var(--bone-mute);
+  margin-bottom: var(--s-7);
+  line-height: 1.6;
+  max-width: 440px;
+}
+
+.path-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  position: relative;
+}
+
+.path-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.path-item:hover {
+  border-color: var(--hairline-strong);
+  transform: translateX(4px);
+}
+
+.path-item.first {
+  border-color: var(--gold);
+  background: rgba(200, 164, 76, 0.04);
+}
+
+.path-item-num {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--bone-mute);
+  width: 32px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.path-item.first .path-item-num {
+  color: var(--gold);
+}
+
+.path-item-content {
+  flex: 1;
+}
+
+.path-item-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--bone);
+  margin-bottom: var(--s-1);
+  letter-spacing: -0.01em;
+}
+
+.path-item-meta {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.path-item-status {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-faint);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--hairline);
+}
+
+.path-item.first .path-item-status {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* Decorative quote */
+.matheo-note {
+  margin-top: var(--s-8);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  gap: var(--s-5);
+  align-items: flex-start;
+}
+
+.matheo-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--surface-2), var(--surface-3));
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.matheo-content {
+  flex: 1;
+}
+
+.matheo-name {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-2);
+}
+
+.matheo-quote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--bone-dim);
+  line-height: 1.6;
+}
+
+.matheo-quote::before {
+  content: '« ';
+  color: var(--gold);
+}
+
+.matheo-quote::after {
+  content: ' »';
+  color: var(--gold);
+}
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 900px) {
+  .result-main {
+    grid-template-columns: 1fr;
+  }
+
+  .result-left {
+    padding: var(--s-5);
+    border-right: none;
+  }
+
+  .profile-type-name {
+    font-size: 3rem;
+  }
+
+  .profile-stats {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 100%;
+  }
+
+  .profile-stat-num {
+    font-size: 2rem;
+  }
+
+  .result-right {
+    padding: var(--s-5);
+  }
+
+  .path-item {
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+
+  .path-item-status {
+    align-self: flex-start;
+  }
+
+  .profile-description {
+    max-width: 100%;
+  }
+
+  .profile-cta-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .matheo-note {
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<div class="result shell">
+
+  <header class="result-header">
+    <div class="container">
+      <div class="result-header-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div class="brand-name">L'Empire</div>
+        </div>
+        <span class="result-step-tag">12 / 12 — TERMINÉ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="result-main">
+
+    <!-- LEFT — Profile result -->
+    <div class="result-left">
+
+      <div class="result-eyebrow fade-up">Votre profil a été identifié</div>
+
+      <div class="profile-type-label fade-up delay-1">Vous êtes un</div>
+      <h1 class="profile-type-name fade-up delay-2">
+        <span class="accent">Ambitieux</span><br>en attente.
+      </h1>
+
+      <p class="profile-description fade-up delay-3">
+        Vous savez où vous voulez aller, mais vous n'avez pas encore le cadre pour y arriver.
+        <strong>Vous tournez en rond depuis trop longtemps.</strong> Bonne nouvelle&nbsp;:
+        c'est exactement le profil pour lequel L'Empire a été conçu. La méthode existe.
+        Le chemin est tracé. Il ne manque que vous au démarrage.
+      </p>
+
+      <div class="profile-stats fade-up delay-4">
+        <div>
+          <div class="profile-stat-num">62%</div>
+          <div class="profile-stat-label">Des membres</div>
+        </div>
+        <div>
+          <div class="profile-stat-num">14j</div>
+          <div class="profile-stat-label">Avant 1<sup>er</sup> RDV</div>
+        </div>
+        <div>
+          <div class="profile-stat-num">5</div>
+          <div class="profile-stat-label">Étages à monter</div>
+        </div>
+      </div>
+
+      <div class="profile-cta-row fade-up delay-5">
+        <a href="dashboard.html" class="btn btn-gold">
+          Entrer dans l'hôtel
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT — Personalized path -->
+    <div class="result-right">
+      <div class="path-eyebrow fade-up delay-2">Votre parcours personnalisé</div>
+      <h2 class="path-title fade-up delay-3">Voici les 7 prochains jours.</h2>
+      <p class="path-subtitle fade-up delay-3">
+        Pas question de rejoindre les autres membres tout de suite. D'abord, vous survivez à la Semaine de l'Enfer.
+      </p>
+
+      <div class="path-list">
+        <div class="path-item first fade-up delay-4">
+          <span class="path-item-num">J1</span>
+          <div class="path-item-content">
+            <div class="path-item-title">Module Mindset + premier exercice WHY</div>
+            <div class="path-item-meta">2h · Vidéo + journal écrit</div>
+          </div>
+          <span class="path-item-status">Aujourd'hui</span>
+        </div>
+
+        <div class="path-item fade-up delay-4">
+          <span class="path-item-num">J2</span>
+          <div class="path-item-content">
+            <div class="path-item-title">Technique des 5 pourquoi</div>
+            <div class="path-item-meta">1h30 · Exercice guidé</div>
+          </div>
+          <span class="path-item-status">Verrouillé</span>
+        </div>
+
+        <div class="path-item fade-up delay-5">
+          <span class="path-item-num">J3</span>
+          <div class="path-item-content">
+            <div class="path-item-title">Étude de marché — posture médecin</div>
+            <div class="path-item-meta">2h · Théorie + script</div>
+          </div>
+          <span class="path-item-status">Verrouillé</span>
+        </div>
+
+        <div class="path-item fade-up delay-5">
+          <span class="path-item-num">J4–5</span>
+          <div class="path-item-content">
+            <div class="path-item-title">10 appels d'étude (objectif réaliste)</div>
+            <div class="path-item-meta">3h sur 2 jours · Terrain</div>
+          </div>
+          <span class="path-item-status">Verrouillé</span>
+        </div>
+
+        <div class="path-item fade-up delay-6">
+          <span class="path-item-num">J6</span>
+          <div class="path-item-content">
+            <div class="path-item-title">Mise en place de la routine de travail</div>
+            <div class="path-item-meta">1h · Setup app routines</div>
+          </div>
+          <span class="path-item-status">Verrouillé</span>
+        </div>
+
+        <div class="path-item fade-up delay-6">
+          <span class="path-item-num">J7</span>
+          <div class="path-item-content">
+            <div class="path-item-title">Appel de validation avec Mathéo</div>
+            <div class="path-item-meta">30 min · Visio · Sortie de l'Enfer</div>
+          </div>
+          <span class="path-item-status">Verrouillé</span>
+        </div>
+      </div>
+
+      <div class="matheo-note fade-up delay-7">
+        <div class="matheo-avatar">M</div>
+        <div class="matheo-content">
+          <div class="matheo-name">Mathéo · Fondateur</div>
+          <p class="matheo-quote">
+            J'ai vu ton formulaire. On va s'occuper de toi. Mais d'abord, fais ta Semaine de l'Enfer.
+            Ensuite on parle.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

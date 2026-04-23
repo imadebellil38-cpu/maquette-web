@@ -1,0 +1,546 @@
+/* ========================================================
+   L'EMPIRE — Design System v2
+   "Palais de l'Empire" — Marble/cream + Rich gold + Aérée
+   Inspirations : Atrakt (UX/layout) + Temple motion (mood)
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+/* ----- DESIGN TOKENS v2 ----- */
+:root {
+  /* Light palette (marble) */
+  --bg: #FEFCF8;
+  --bg-warm: #FBF8F2;
+  --bg-cream: #F5F0E6;
+  --bg-section: #F9F6EF;
+  --bg-dark: #0E0D0B;
+  --bg-dark-2: #1A1814;
+
+  /* Surface (cards) */
+  --surface: #FFFFFF;
+  --surface-shadow: 0 2px 20px rgba(14, 13, 11, 0.06);
+  --surface-shadow-lg: 0 8px 40px rgba(14, 13, 11, 0.08);
+  --surface-border: #EDE8DE;
+
+  /* Gold (riche, pas subtil) */
+  --gold: #C9951A;
+  --gold-bright: #E2AF2E;
+  --gold-dark: #9E7410;
+  --gold-bg: #FDF6E3;
+  --gold-bg-2: rgba(201, 149, 26, 0.08);
+  --gold-border: rgba(201, 149, 26, 0.25);
+  --gold-glow: rgba(226, 175, 46, 0.4);
+
+  /* Emerald (secondary — from temple walls) */
+  --emerald: #1B7A4F;
+  --emerald-light: #E8F5EE;
+  --emerald-bg: #F0FAF5;
+
+  /* Text */
+  --text: #1A1814;
+  --text-secondary: #5C5647;
+  --text-muted: #9C9484;
+  --text-faint: #C4BDB0;
+  --text-on-dark: #F5F0E6;
+  --text-on-dark-muted: #A09888;
+
+  /* Functional */
+  --success: #1B7A4F;
+  --warning: #D4920A;
+  --danger: #C53030;
+
+  /* Typography */
+  --display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+
+  /* Radius (rounded like Atrakt) */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 9999px;
+
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+}
+
+/* ----- RESET ----- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-weight: 400;
+  min-height: 100vh;
+}
+
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+a { color: inherit; text-decoration: none; }
+input, textarea, select { font-family: inherit; color: inherit; }
+
+::selection {
+  background: var(--gold);
+  color: white;
+}
+
+/* ----- TYPOGRAPHY ----- */
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-feature-settings: 'tnum';
+}
+
+/* ----- CONTAINER ----- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--s-6);
+}
+
+.container-sm {
+  max-width: 800px;
+}
+
+/* ----- NAV BAR (Atrakt style) ----- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(254, 252, 248, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--surface-border);
+  padding: var(--s-4) 0;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.navbar-brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  border-radius: var(--r-md);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.navbar-brand-text {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+}
+
+.navbar-link {
+  padding: var(--s-2) var(--s-4);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--r-pill);
+  transition: all 0.2s ease;
+}
+
+.navbar-link:hover {
+  color: var(--text);
+  background: var(--bg-cream);
+}
+
+.navbar-link.active {
+  background: var(--gold-bg-2);
+  color: var(--gold-dark);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+/* ----- BUTTONS (Atrakt pill style) ----- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  font-family: var(--sans);
+  font-weight: 600;
+  border-radius: var(--r-pill);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-lg {
+  padding: var(--s-4) var(--s-7);
+  font-size: 1rem;
+}
+
+.btn-md {
+  padding: var(--s-3) var(--s-5);
+  font-size: 0.875rem;
+}
+
+.btn-sm {
+  padding: var(--s-2) var(--s-4);
+  font-size: 0.8125rem;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: white;
+  box-shadow: 0 4px 16px var(--gold-glow);
+  border: none;
+}
+
+.btn-gold:hover {
+  box-shadow: 0 6px 24px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--surface-border);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+  background: var(--gold-bg-2);
+}
+
+.btn-dark {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  border: none;
+}
+
+.btn-dark:hover {
+  background: var(--bg-dark-2);
+  transform: translateY(-2px);
+}
+
+.btn .arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ----- CARDS (Atrakt style) ----- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-6);
+  box-shadow: var(--surface-shadow);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--surface-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.card-gold {
+  border-color: var(--gold-border);
+  background: linear-gradient(180deg, var(--surface), var(--gold-bg));
+}
+
+.card-dark {
+  background: var(--bg-dark);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-on-dark);
+}
+
+/* ----- SECTIONS ----- */
+.section {
+  padding: var(--s-9) 0;
+}
+
+.section-cream {
+  background: var(--bg-section);
+}
+
+.section-gold-light {
+  background: var(--gold-bg);
+}
+
+.section-emerald {
+  background: var(--emerald-bg);
+}
+
+.section-dark {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.section-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  text-align: center;
+}
+
+.section-dark .section-title {
+  color: var(--text-on-dark);
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 640px;
+  margin: var(--s-4) auto 0;
+  line-height: 1.6;
+}
+
+/* ----- AVATAR STACK (social proof) ----- */
+.avatar-stack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.avatar-stack .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  background: linear-gradient(135deg, var(--gold-bg), var(--gold));
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: white;
+  margin-left: -8px;
+}
+
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+
+.social-proof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.social-proof-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--gold);
+  font-size: 1.125rem;
+}
+
+.social-proof-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ----- BADGE / PILL ----- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-gold {
+  background: var(--gold-bg-2);
+  color: var(--gold-dark);
+  border: 1px solid var(--gold-border);
+}
+
+.badge-emerald {
+  background: var(--emerald-light);
+  color: var(--emerald);
+}
+
+.badge-dark {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+/* ----- STAT NUMBERS (Atrakt "1 2 3" style) ----- */
+.stat-number {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 8vw, 5rem);
+  line-height: 1;
+  color: var(--text-faint);
+  letter-spacing: -0.04em;
+}
+
+.stat-number-gold {
+  color: var(--gold);
+}
+
+/* ----- PROGRESS BAR ----- */
+.progress-bar {
+  height: 6px;
+  background: var(--surface-border);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright));
+  border-radius: var(--r-pill);
+  transition: width 0.6s ease;
+}
+
+/* ----- URGENCY DOT (Atrakt "5 places restantes") ----- */
+.urgency {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.urgency-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.3); }
+}
+
+/* ----- LOCKED / VERROUILLÉ ----- */
+.locked {
+  opacity: 0.5;
+  position: relative;
+}
+
+.locked::after {
+  content: '🔒';
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  font-size: 1rem;
+}
+
+/* ----- ANIMATIONS ----- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
+.delay-5 { animation-delay: 0.65s; }
+.delay-6 { animation-delay: 0.8s; }
+
+/* ----- RESPONSIVE ----- */
+@media (max-width: 768px) {
+  .container { padding: 0 var(--s-4); }
+  .navbar-links { display: none; }
+  .section { padding: var(--s-7) 0; }
+  .btn-lg { padding: var(--s-4) var(--s-5); font-size: 0.9375rem; }
+}
+
+/* ----- SCROLLBAR ----- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--text-faint); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

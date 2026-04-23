@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Plan des emplacements vidéo</title>
+<link rel="stylesheet" href="styles-v2.css">
+<style>
+body { background: var(--bg); }
+
+.plan-header {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 40px 24px;
+  text-align: center;
+  border-bottom: 3px solid var(--gold);
+}
+
+.plan-header h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--gold-bright);
+  margin-bottom: 8px;
+}
+
+.plan-header p {
+  color: var(--text-on-dark-muted);
+  font-size: 0.9375rem;
+}
+
+.section-plan {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.section-plan:last-of-type { border-bottom: none; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  background: var(--gold-bg-2);
+  border: 1px solid var(--gold-border);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Video placeholder box */
+.video-slot {
+  border: 3px dashed var(--gold);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(201, 149, 26, 0.04), rgba(201, 149, 26, 0.02));
+  padding: 48px 32px;
+  text-align: center;
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.video-slot-number {
+  position: absolute;
+  top: -16px;
+  left: 24px;
+  background: var(--gold);
+  color: white;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.875rem;
+  padding: 4px 16px;
+  border-radius: 100px;
+}
+
+.video-slot-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  background: var(--gold-bg-2);
+  border: 2px solid var(--gold-border);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+
+.video-slot-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.video-slot-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin: 0 auto 16px;
+  line-height: 1.5;
+}
+
+.video-slot-specs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.spec-pill {
+  padding: 4px 12px;
+  background: white;
+  border: 1px solid var(--surface-border);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.video-slot-prompt {
+  background: var(--bg-dark);
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: left;
+  margin-top: 20px;
+}
+
+.video-slot-prompt-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.video-slot-prompt-text {
+  font-family: var(--mono, monospace);
+  font-size: 0.8125rem;
+  color: var(--text-on-dark-muted);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+/* Layout mockup */
+.mockup {
+  background: var(--ivory-3, #F5F0E4);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.mockup-bar {
+  background: white;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--surface-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mockup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.mockup-dot.r { background: #FF6B6B; }
+.mockup-dot.y { background: #FFD93D; }
+.mockup-dot.g { background: #6BCB77; }
+
+.mockup-body {
+  padding: 0;
+}
+
+.mockup-section {
+  padding: 40px 24px;
+  text-align: center;
+  border-bottom: 1px solid var(--surface-border);
+  position: relative;
+}
+
+.mockup-section:last-child { border-bottom: none; }
+
+.mockup-section.dark {
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.mockup-section.green {
+  background: linear-gradient(135deg, #124930, #155438);
+  color: #F5F0E6;
+}
+
+.mockup-section.cream {
+  background: #FFFDF7;
+}
+
+.mockup-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--gold);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 800;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.mockup-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.mockup-sub {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.mockup-video-zone {
+  border: 2px dashed var(--gold);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 16px auto;
+  max-width: 400px;
+  background: rgba(201, 149, 26, 0.06);
+}
+
+.mockup-video-zone span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Summary table */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.summary-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: var(--bg-dark);
+  color: var(--gold-bright);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.summary-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 0.875rem;
+  color: var(--text-body);
+}
+
+.summary-table tr:hover td {
+  background: var(--gold-bg-2);
+}
+
+.priority-high {
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
+.priority-med {
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+.priority-low {
+  color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+
+<div class="plan-header">
+  <h1>🎬 Plan des emplacements vidéo — L'Empire</h1>
+  <p>Où chaque vidéo IA va être placée dans le site, avec le prompt correspondant</p>
+</div>
+
+<!-- ========================================== -->
+<!-- OVERVIEW — Site mockup with video zones -->
+<!-- ========================================== -->
+<div class="section-plan">
+  <div class="section-label">Vue d'ensemble</div>
+  <div class="section-title">Structure du site avec zones vidéo</div>
+  <div class="section-desc">
+    Voici à quoi ressemble le site de haut en bas, avec les 4 emplacements vidéo marqués en or.
+    La base reste le design crème/or qui te plaisait.
+  </div>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dot r"></div>
+      <div class="mockup-dot y"></div>
+      <div class="mockup-dot g"></div>
+      <span style="margin-left: auto; font-size: 0.75rem; color: var(--text-muted);">empire-app.vercel.app</span>
+    </div>
+    <div class="mockup-body">
+
+      <div class="mockup-section" style="background: #124930; color: #F5F0E6; padding: 60px 24px;">
+        <div class="mockup-tag">VIDÉO 1</div>
+        <div class="mockup-title" style="color: #F5F0E6;">🏛️ HERO — Fond vidéo plein écran</div>
+        <div class="mockup-sub" style="color: rgba(245,240,230,0.6);">Le palais apparaît derrière le texte "Le Palais de l'Empire"</div>
+        <div class="mockup-video-zone">
+          <span>▶ VIDÉO 1 — Approche palais (5-10s, boucle, muet)</span>
+        </div>
+        <div style="margin-top: 16px; font-size: 0.75rem; color: rgba(245,240,230,0.5);">
+          Titre + sous-titre + boutons CTA par-dessus la vidéo
+        </div>
+      </div>
+
+      <div class="mockup-section dark">
+        <div class="mockup-title" style="color: var(--gold-bright);">📊 Stats — 5 étages · 7j Enfer · 22+ membres · 6 mois</div>
+        <div class="mockup-sub" style="color: rgba(245,240,230,0.5);">Pas de vidéo ici — compteurs animés suffisent</div>
+      </div>
+
+      <div class="mockup-section cream">
+        <div class="mockup-title">🏛️ L'Hôtel — 5 Étages</div>
+        <div class="mockup-sub">Les 6 étages en cards (même design qu'avant)</div>
+      </div>
+
+      <div class="mockup-section cream">
+        <div class="mockup-tag">VIDÉO 2</div>
+        <div class="mockup-title">🎥 Vidéo de présentation de Mathéo</div>
+        <div class="mockup-sub">Section dédiée avec player centré</div>
+        <div class="mockup-video-zone">
+          <span>▶ VIDÉO 2 — Mathéo présente L'Empire (30-60s)</span>
+        </div>
+        <div style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
+          OU la vidéo motion design des 49s si Mathéo n'a pas de vidéo face caméra
+        </div>
+      </div>
+
+      <div class="mockup-section cream">
+        <div class="mockup-title">3 étapes — Zéro prise de tête</div>
+        <div class="mockup-sub">Cards animées au scroll</div>
+      </div>
+
+      <div class="mockup-section" style="background: linear-gradient(135deg, #0F3D28, #155438); color: #F5F0E6; padding: 60px 24px;">
+        <div class="mockup-tag">VIDÉO 3</div>
+        <div class="mockup-title" style="color: #F5F0E6;">✨ Ce qui t'attend à l'intérieur</div>
+        <div class="mockup-sub" style="color: rgba(245,240,230,0.6);">Section features avec fond vidéo intérieur palais</div>
+        <div class="mockup-video-zone">
+          <span>▶ VIDÉO 3 — Intérieur palais émeraude (5-10s, boucle)</span>
+        </div>
+        <div style="margin-top: 8px; font-size: 0.75rem; color: rgba(245,240,230,0.5);">
+          Les 6 features (cartes glass) flottent par-dessus la vidéo
+        </div>
+      </div>
+
+      <div class="mockup-section cream">
+        <div class="mockup-title">⭐ Témoignages — Rémi, Yanis, Alex</div>
+        <div class="mockup-sub">Cards + étoiles (pas de vidéo sauf si témoignages filmés)</div>
+      </div>
+
+      <div class="mockup-section cream">
+        <div class="mockup-title">❓ FAQ — Accordion</div>
+        <div class="mockup-sub">Pas de vidéo</div>
+      </div>
+
+      <div class="mockup-section" style="background: #0C0B09; color: #F5F0E6; padding: 60px 24px;">
+        <div class="mockup-tag">VIDÉO 4</div>
+        <div class="mockup-title" style="color: var(--gold-bright);">🚪 CTA Final — "Rejoins L'Empire"</div>
+        <div class="mockup-sub" style="color: rgba(245,240,230,0.5);">Portes dorées qui s'ouvrent en fond</div>
+        <div class="mockup-video-zone">
+          <span>▶ VIDÉO 4 — Portes dorées qui s'ouvrent (5s, boucle)</span>
+        </div>
+      </div>
+
+      <div class="mockup-section" style="padding: 20px 24px;">
+        <div class="mockup-sub">Footer — © 2026 L'Empire</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- VIDEO 1 — Hero background -->
+<!-- ========================================== -->
+<div class="section-plan">
+  <div class="video-slot">
+    <div class="video-slot-number">VIDÉO 1</div>
+    <div class="video-slot-icon">🏛️</div>
+    <div class="video-slot-title">Hero — Approche du Palais</div>
+    <div class="video-slot-desc">
+      Vidéo de fond plein écran derrière le titre principal. Le texte "Le Palais de l'Empire"
+      + les boutons CTA sont par-dessus avec un overlay sombre semi-transparent pour la lisibilité.
+    </div>
+    <div class="video-slot-specs">
+      <span class="spec-pill">5-10 secondes</span>
+      <span class="spec-pill">Boucle infinie</span>
+      <span class="spec-pill">Muet</span>
+      <span class="spec-pill">16:9</span>
+      <span class="spec-pill">⭐ Priorité haute</span>
+    </div>
+    <div class="video-slot-prompt">
+      <div class="video-slot-prompt-label">Prompt IA à copier</div>
+      <div class="video-slot-prompt-text">Slow cinematic camera push-in toward a majestic Greek palace at golden hour. White marble columns with gold capitals, triangular pediment, wide marble stairs. Tropical green palm leaves on both sides. Warm golden sunlight casting long shadows. Blue sky with soft clouds. Particles of gold dust floating in the air. Epic, luxurious, powerful atmosphere. Smooth slow motion. 4K cinematic quality.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- VIDEO 2 — Presentation -->
+<!-- ========================================== -->
+<div class="section-plan">
+  <div class="video-slot">
+    <div class="video-slot-number">VIDÉO 2</div>
+    <div class="video-slot-icon">🎥</div>
+    <div class="video-slot-title">Présentation — Mathéo ou Motion Design</div>
+    <div class="video-slot-desc">
+      Player vidéo centré dans une section crème. Soit Mathéo face caméra qui présente L'Empire en 60 secondes,
+      soit le motion design "AgenceClics" de 49 secondes. Avec bouton play, pas en autoplay.
+    </div>
+    <div class="video-slot-specs">
+      <span class="spec-pill">30-60 secondes</span>
+      <span class="spec-pill">Avec son</span>
+      <span class="spec-pill">Player visible</span>
+      <span class="spec-pill">16:9</span>
+      <span class="spec-pill">⭐ Priorité haute</span>
+    </div>
+    <div class="video-slot-prompt">
+      <div class="video-slot-prompt-label">Option A — Vidéo de Mathéo</div>
+      <div class="video-slot-prompt-text">Pas besoin d'IA. Mathéo se filme 60 secondes face caméra : "Salut, je suis Mathéo, bienvenue dans L'Empire. Voici ce qui t'attend..." Fond neutre ou dans un bel endroit.</div>
+    </div>
+    <div class="video-slot-prompt" style="margin-top: 12px;">
+      <div class="video-slot-prompt-label">Option B — Le motion design existant (49s)</div>
+      <div class="video-slot-prompt-text">Utiliser le fichier "Maquette-MotionDesign2-AgenceClics-V2.mp4" que Mathéo t'a déjà envoyé. Pas besoin de générer quoi que ce soit.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- VIDEO 3 — Features background -->
+<!-- ========================================== -->
+<div class="section-plan">
+  <div class="video-slot">
+    <div class="video-slot-number">VIDÉO 3</div>
+    <div class="video-slot-icon">✨</div>
+    <div class="video-slot-title">Features — Intérieur du Palais</div>
+    <div class="video-slot-desc">
+      Vidéo de fond derrière la section "Ce qui t'attend à l'intérieur" (6 features en cards glass).
+      L'intérieur du palais avec murs émeraude, cadres dorés, ambiance musée luxueux.
+    </div>
+    <div class="video-slot-specs">
+      <span class="spec-pill">5-10 secondes</span>
+      <span class="spec-pill">Boucle infinie</span>
+      <span class="spec-pill">Muet</span>
+      <span class="spec-pill">16:9</span>
+      <span class="spec-pill">Priorité moyenne</span>
+    </div>
+    <div class="video-slot-prompt">
+      <div class="video-slot-prompt-label">Prompt IA à copier</div>
+      <div class="video-slot-prompt-text">Slow cinematic dolly shot inside a luxurious palace hallway. Emerald green walls, ornate gold picture frames on walls, white marble floor and columns with gold details. Warm ambient golden lighting. Dust particles floating in light beams. Rich, premium, exclusive atmosphere. 4K cinematic.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- VIDEO 4 — CTA doors -->
+<!-- ========================================== -->
+<div class="section-plan">
+  <div class="video-slot">
+    <div class="video-slot-number">VIDÉO 4</div>
+    <div class="video-slot-icon">🚪</div>
+    <div class="video-slot-title">CTA Final — Les portes qui s'ouvrent</div>
+    <div class="video-slot-desc">
+      Vidéo de fond derrière le dernier CTA "Rejoins les 22+ membres". Des portes dorées massives
+      qui s'ouvrent lentement, révélant une lumière dorée intense. Métaphore : tu entres dans L'Empire.
+    </div>
+    <div class="video-slot-specs">
+      <span class="spec-pill">5 secondes</span>
+      <span class="spec-pill">Boucle infinie</span>
+      <span class="spec-pill">Muet</span>
+      <span class="spec-pill">16:9</span>
+      <span class="spec-pill">Priorité basse</span>
+    </div>
+    <div class="video-slot-prompt">
+      <div class="video-slot-prompt-label">Prompt IA à copier</div>
+      <div class="video-slot-prompt-text">Cinematic slow motion of massive golden doors opening to reveal a bright golden light inside a marble palace. White columns on each side. Gold dust particles flowing out. Epic reveal moment. Luxurious, powerful, transformative atmosphere. 4K quality.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- SUMMARY TABLE -->
+<!-- ========================================== -->
+<div class="section-plan">
+  <div class="section-label">Récapitulatif</div>
+  <div class="section-title">Les 4 vidéos à produire</div>
+  <div class="section-desc">Par ordre de priorité. Commence par la Vidéo 1, c'est elle qui change tout.</div>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>N°</th>
+        <th>Emplacement</th>
+        <th>Type</th>
+        <th>Durée</th>
+        <th>Son</th>
+        <th>Priorité</th>
+        <th>Outil suggéré</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1</strong></td>
+        <td>Hero — fond plein écran</td>
+        <td>Background vidéo autoplay</td>
+        <td>5-10s boucle</td>
+        <td>Muet</td>
+        <td class="priority-high">⭐ Haute</td>
+        <td>Sora / Runway / Kling</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td>Présentation — player centré</td>
+        <td>Player avec contrôles</td>
+        <td>30-60s</td>
+        <td>Avec son</td>
+        <td class="priority-high">⭐ Haute</td>
+        <td>Mathéo face cam OU motion design existant</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td>Features — fond section</td>
+        <td>Background vidéo autoplay</td>
+        <td>5-10s boucle</td>
+        <td>Muet</td>
+        <td class="priority-med">Moyenne</td>
+        <td>Sora / Runway / Kling</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td>CTA final — fond section</td>
+        <td>Background vidéo autoplay</td>
+        <td>5s boucle</td>
+        <td>Muet</td>
+        <td class="priority-low">Basse</td>
+        <td>Sora / Runway / Kling</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

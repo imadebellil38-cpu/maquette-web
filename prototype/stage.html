@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Semaine de l'Enfer</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.stage-page { min-height: 100vh; }
+
+.stage-hero {
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--s-8) 0 var(--s-7);
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(200, 164, 76, 0.1), transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(200, 164, 76, 0.05), transparent 40%);
+  pointer-events: none;
+}
+
+.stage-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-7);
+  align-items: end;
+}
+
+.stage-breadcrumb {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-5);
+  display: flex;
+  gap: var(--s-3);
+  align-items: center;
+}
+
+.stage-breadcrumb a { color: var(--bone-mute); transition: color 0.2s; }
+.stage-breadcrumb a:hover { color: var(--gold); }
+.stage-breadcrumb .sep { color: var(--bone-faint); }
+.stage-breadcrumb .current { color: var(--gold); }
+
+.stage-floor-num {
+  font-family: var(--display);
+  font-size: 5rem;
+  color: var(--gold);
+  line-height: 0.8;
+  margin-bottom: var(--s-3);
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+}
+
+.stage-floor-num .label {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.stage-name {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  color: var(--bone);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s-4);
+  line-height: 1;
+}
+
+.stage-name em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.stage-tagline {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--bone-dim);
+  max-width: 540px;
+}
+
+.stage-circle-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.circle-svg {
+  width: 140px;
+  height: 140px;
+  transform: rotate(-90deg);
+}
+
+.circle-bg { stroke: var(--hairline-strong); fill: none; stroke-width: 1.5; }
+.circle-fill { stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+.circle-text {
+  position: relative;
+  margin-top: -90px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.circle-percent {
+  font-family: var(--display);
+  font-size: 2.25rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.circle-label {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-mute);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: var(--s-1);
+}
+
+/* Main content */
+.stage-body {
+  padding: var(--s-8) 0 var(--s-9);
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--s-7);
+}
+
+@media (max-width: 1000px) {
+  .stage-grid { grid-template-columns: 1fr; }
+}
+
+/* Day cards */
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--bone);
+  margin-bottom: var(--s-6);
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+
+.day-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-bottom: var(--s-8);
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: var(--s-5);
+  align-items: center;
+  padding: var(--s-5) var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  transition: all 0.25s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.day:hover {
+  border-color: var(--hairline-strong);
+  background: var(--surface-2);
+  transform: translateX(4px);
+}
+
+.day-active {
+  border-color: var(--gold);
+  background: linear-gradient(90deg, rgba(200, 164, 76, 0.06), transparent);
+  position: relative;
+}
+
+.day-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  bottom: -1px;
+  width: 3px;
+  background: var(--gold);
+}
+
+.day-completed {
+  opacity: 0.7;
+}
+
+.day-completed .day-num,
+.day-completed .day-title {
+  color: var(--sage);
+}
+
+.day-num {
+  font-family: var(--display);
+  font-size: 2rem;
+  color: var(--bone-mute);
+  line-height: 1;
+}
+
+.day-active .day-num { color: var(--gold); }
+
+.day-num small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--bone-faint);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: var(--s-2);
+}
+
+.day-content {
+  min-width: 0;
+}
+
+.day-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--bone);
+  margin-bottom: var(--s-2);
+  letter-spacing: -0.005em;
+}
+
+.day-tasks {
+  display: flex;
+  gap: var(--s-3);
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.day-tasks span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.day-status {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--hairline-strong);
+  color: var(--bone-mute);
+  white-space: nowrap;
+}
+
+.day-active .day-status {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.day-completed .day-status {
+  border-color: var(--sage);
+  color: var(--sage);
+}
+
+/* Right sidebar */
+.stage-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.sidebar-card {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: var(--s-5);
+}
+
+.sidebar-card-title {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-4);
+}
+
+.objective-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.objective {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  font-size: 0.8125rem;
+  color: var(--bone-dim);
+  line-height: 1.5;
+}
+
+.objective::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  margin-top: 9px;
+  flex-shrink: 0;
+}
+
+.exit-card {
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--hairline-gold);
+  padding: var(--s-6);
+  text-align: center;
+}
+
+.exit-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--s-4);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.exit-title {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  color: var(--bone);
+  margin-bottom: var(--s-2);
+}
+
+.exit-desc {
+  font-size: 0.75rem;
+  color: var(--bone-mute);
+  line-height: 1.6;
+  margin-bottom: var(--s-4);
+}
+
+.exit-meta {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ===== Mobile responsive ===== */
+@media (max-width: 900px) {
+  .stage-hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .stage-circle-progress {
+    align-self: flex-start;
+  }
+
+  .circle-svg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .circle-text {
+    margin-top: -65px;
+    height: 60px;
+  }
+
+  .circle-percent {
+    font-size: 1.5rem;
+  }
+
+  .stage-name {
+    font-size: 2.5rem;
+  }
+
+  .stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-sidebar {
+    order: 2;
+  }
+
+  .day {
+    grid-template-columns: 60px 1fr;
+    gap: var(--s-3);
+  }
+
+  .day-num {
+    font-size: 1.5rem;
+  }
+
+  .day-status {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: var(--s-1);
+  }
+
+  .stage-hero {
+    padding: var(--s-5) 0 var(--s-5);
+  }
+
+  .stage-body {
+    padding: var(--s-5) 0 calc(var(--s-9) + 60px);
+  }
+
+  .stage-floor-num {
+    font-size: 3.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="dev-nav">
+  <span class="dev-label">PROTO</span>
+  <a href="index.html">01 Bienvenue</a>
+  <a href="onboarding.html">02 Onboarding</a>
+  <a href="profile-result.html">03 Profil</a>
+  <a href="dashboard.html">04 L'Hôtel</a>
+  <a href="stage.html">05 Étage</a>
+  <a href="community.html">06 Membres</a>
+  <a href="admin.html">07 Admin</a>
+</nav>
+
+<div class="stage-page shell">
+
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">E</div>
+          <div class="brand-name">L'Empire</div>
+        </div>
+        <nav class="topbar-nav">
+          <a href="dashboard.html" class="active">L'Hôtel</a>
+          <a href="community.html">Membres</a>
+          <a href="#">School</a>
+          <a href="#">Routines</a>
+        </nav>
+        <div class="topbar-user">
+          <span class="label" style="color: var(--bone-dim);">042</span>
+          <div class="avatar">I</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="stage-hero">
+    <div class="container">
+      <div class="stage-hero-inner">
+        <div>
+          <nav class="stage-breadcrumb fade-in">
+            <a href="dashboard.html">L'Hôtel</a>
+            <span class="sep">/</span>
+            <span class="current">Semaine de l'Enfer</span>
+          </nav>
+
+          <div class="stage-floor-num fade-up">
+            <span>0</span>
+            <span class="label">Étage zéro</span>
+          </div>
+          <h1 class="stage-name fade-up delay-1">
+            La <em>Semaine de l'Enfer</em>.
+          </h1>
+          <p class="stage-tagline fade-up delay-2">
+            Sept jours pour comprendre pourquoi tu es là, et avant tout, si tu veux vraiment y être.
+          </p>
+        </div>
+
+        <div class="stage-circle-progress fade-in delay-3">
+          <svg class="circle-svg" viewBox="0 0 100 100">
+            <circle class="circle-bg" cx="50" cy="50" r="44"/>
+            <circle class="circle-fill" cx="50" cy="50" r="44"
+              stroke-dasharray="276.46"
+              stroke-dashoffset="237.7"/>
+          </svg>
+          <div class="circle-text">
+            <div>
+              <div class="circle-percent">14%</div>
+              <div class="circle-label">Jour 1 / 7</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="stage-body">
+    <div class="container">
+      <div class="stage-grid">
+
+        <div>
+          <div class="section-eyebrow fade-up">Programme de la Semaine de l'Enfer</div>
+          <h2 class="section-title fade-up delay-1">Sept jours, sept missions.</h2>
+
+          <div class="day-list">
+
+            <a class="day day-active fade-up delay-1" href="#">
+              <div class="day-num">
+                01
+                <small>Lundi · Aujourd'hui</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Mindset — Pourquoi tu es là</div>
+                <div class="day-tasks">
+                  <span>● 1 vidéo</span>
+                  <span>● 1 exercice</span>
+                  <span>● 25 min écriture</span>
+                </div>
+              </div>
+              <div class="day-status">En cours</div>
+            </a>
+
+            <a class="day fade-up delay-2" href="#">
+              <div class="day-num">
+                02
+                <small>Mardi</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Technique des 5 pourquoi</div>
+                <div class="day-tasks">
+                  <span>● 1 vidéo</span>
+                  <span>● Exercice guidé</span>
+                </div>
+              </div>
+              <div class="day-status">Verrouillé</div>
+            </a>
+
+            <a class="day fade-up delay-2" href="#">
+              <div class="day-num">
+                03
+                <small>Mercredi</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Étude de marché — posture médecin</div>
+                <div class="day-tasks">
+                  <span>● Module théorie</span>
+                  <span>● Script à imprimer</span>
+                </div>
+              </div>
+              <div class="day-status">Verrouillé</div>
+            </a>
+
+            <a class="day fade-up delay-3" href="#">
+              <div class="day-num">
+                04
+                <small>Jeudi</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Premiers appels d'étude (5 min.)</div>
+                <div class="day-tasks">
+                  <span>● Terrain</span>
+                  <span>● Journal de bord</span>
+                </div>
+              </div>
+              <div class="day-status">Verrouillé</div>
+            </a>
+
+            <a class="day fade-up delay-3" href="#">
+              <div class="day-num">
+                05
+                <small>Vendredi</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Suite des appels (5 supplémentaires)</div>
+                <div class="day-tasks">
+                  <span>● Terrain</span>
+                  <span>● Bilan d'écoute</span>
+                </div>
+              </div>
+              <div class="day-status">Verrouillé</div>
+            </a>
+
+            <a class="day fade-up delay-4" href="#">
+              <div class="day-num">
+                06
+                <small>Samedi</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Mise en place de la routine de travail</div>
+                <div class="day-tasks">
+                  <span>● Setup app routines</span>
+                  <span>● 3 habitudes</span>
+                </div>
+              </div>
+              <div class="day-status">Verrouillé</div>
+            </a>
+
+            <a class="day fade-up delay-4" href="#">
+              <div class="day-num">
+                07
+                <small>Dimanche</small>
+              </div>
+              <div class="day-content">
+                <div class="day-title">Appel de validation avec Mathéo</div>
+                <div class="day-tasks">
+                  <span>● Visio 30 min</span>
+                  <span>● Sortie de l'Enfer</span>
+                </div>
+              </div>
+              <div class="day-status">Verrouillé</div>
+            </a>
+
+          </div>
+        </div>
+
+        <aside class="stage-sidebar">
+
+          <div class="sidebar-card fade-up delay-2">
+            <div class="sidebar-card-title">Objectifs de la Semaine</div>
+            <div class="objective-list">
+              <div class="objective">Comprendre <strong style="color: var(--bone);">pourquoi</strong> tu es là — au-delà du "je veux gagner de l'argent".</div>
+              <div class="objective">Décrocher tes <strong style="color: var(--bone);">10 premiers appels</strong> en posture médecin (zéro vente).</div>
+              <div class="objective">Installer une <strong style="color: var(--bone);">routine de travail</strong> stable et soutenable.</div>
+              <div class="objective">Sortir de la Semaine avec un <strong style="color: var(--bone);">why validé</strong> par Mathéo en visio.</div>
+            </div>
+          </div>
+
+          <div class="sidebar-card fade-up delay-3">
+            <div class="sidebar-card-title">Ce que tu vas débloquer</div>
+            <p style="font-size: 0.8125rem; color: var(--bone-dim); line-height: 1.6;">
+              À la sortie de la Semaine de l'Enfer, l'<strong style="color: var(--gold);">Étage&nbsp;I&nbsp;— Le Why</strong>
+              s'ouvre. Avec lui&nbsp;: les exercices avancés, les templates de positionnement,
+              et l'accès à la communauté complète des membres actifs.
+            </p>
+          </div>
+
+          <div class="exit-card fade-up delay-4">
+            <div class="exit-icon">★</div>
+            <div class="exit-title">L'appel de sortie</div>
+            <p class="exit-desc">
+              30 minutes en visio avec Mathéo. Si ton WHY est validé, l'Étage I s'ouvre.
+              Sinon&nbsp;: une semaine de plus en Enfer.
+            </p>
+            <div class="exit-meta">Disponible — Jour 7</div>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- Mobile bottom nav -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="dashboard.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9635;</span>
+      Hotel
+    </a>
+    <a href="stage.html" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">&#128293;</span>
+      Enfer
+    </a>
+    <a href="community.html" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9679;&#9679;</span>
+      Membres
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9654;</span>
+      School
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#9776;</span>
+      Plus
+    </a>
+  </div>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

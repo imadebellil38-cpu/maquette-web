@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Empire — Mon Hôtel</title>
+<link rel="stylesheet" href="styles-v2.css">
+<style>
+/* === ALERT BANNER === */
+.alert-banner {
+  background: linear-gradient(135deg, var(--gold-bg), var(--gold-bg-2));
+  border-bottom: 1px solid var(--gold-border);
+  padding: var(--s-3) 0;
+  text-align: center;
+}
+
+.alert-banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+}
+
+.alert-banner a:hover {
+  color: var(--gold);
+}
+
+/* === MEMBER STRIP === */
+.member-strip {
+  padding: var(--s-6) 0 var(--s-5);
+}
+
+.member-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+}
+
+.member-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  display: grid;
+  place-items: center;
+  color: white;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-name {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.member-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-1);
+  flex-wrap: wrap;
+}
+
+.member-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-left: auto;
+}
+
+.member-progress-label {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+
+.member-progress-text {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.member-progress-bar {
+  width: 120px;
+}
+
+/* === DASHBOARD LAYOUT === */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--s-6);
+  padding-bottom: var(--s-9);
+}
+
+/* === HOTEL FLOORS === */
+.hotel-section-title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: var(--s-5);
+}
+
+.floors-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.floor-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  transition: all 0.3s ease;
+  cursor: default;
+  position: relative;
+}
+
+.floor-card:hover {
+  box-shadow: var(--surface-shadow-lg);
+}
+
+.floor-card.active {
+  border-color: var(--gold-border);
+  background: linear-gradient(135deg, var(--surface), var(--gold-bg));
+  cursor: pointer;
+}
+
+.floor-card.active:hover {
+  transform: translateY(-2px);
+}
+
+.floor-card.locked {
+  opacity: 0.55;
+}
+
+.floor-card .floor-numeral {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--text-faint);
+  width: 48px;
+  text-align: center;
+  flex-shrink: 0;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.floor-card.active .floor-numeral {
+  color: var(--gold);
+}
+
+.floor-card .floor-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.floor-card .floor-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+}
+
+.floor-card.locked .floor-title {
+  color: var(--text-muted);
+}
+
+.floor-card .floor-desc {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.floor-card.locked .floor-desc {
+  color: var(--text-faint);
+}
+
+.floor-card .floor-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+
+.floor-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-pill);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.floor-status-badge.status-locked {
+  background: var(--bg-cream);
+  color: var(--text-faint);
+  border: 1px solid var(--surface-border);
+}
+
+.floor-status-badge.status-active {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: white;
+}
+
+.floor-progress-mini {
+  width: 80px;
+  height: 4px;
+  background: var(--surface-border);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.floor-progress-mini .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright));
+  border-radius: var(--r-pill);
+}
+
+.floor-progress-pct {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.sidebar-card {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+}
+
+.sidebar-card-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: var(--s-4);
+}
+
+/* Actions du jour */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.action-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+
+.action-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-sm);
+  border: 2px solid var(--surface-border);
+  flex-shrink: 0;
+  margin-top: 1px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+  background: var(--surface);
+}
+
+.action-checkbox:hover {
+  border-color: var(--gold);
+}
+
+.action-checkbox.checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.action-checkbox.checked::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-45deg);
+  margin-top: -2px;
+}
+
+.action-text {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.action-text.done {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
+/* Presence tracker */
+.presence-tracker {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.presence-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  flex: 1;
+}
+
+.presence-day-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.presence-day-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-cream);
+  border: 2px solid var(--surface-border);
+  transition: all 0.2s ease;
+}
+
+.presence-day-dot.filled {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  border-color: var(--gold);
+}
+
+.presence-day-dot.today {
+  border-color: var(--gold-border);
+  border-style: dashed;
+}
+
+/* Quote card */
+.quote-card {
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-dark-2));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  color: var(--text-on-dark);
+}
+
+.quote-icon {
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: var(--s-3);
+  line-height: 1;
+}
+
+.quote-text {
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-on-dark);
+  margin-bottom: var(--s-4);
+}
+
+.quote-author {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* === MOBILE NAV === */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(254, 252, 248, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--surface-border);
+  padding: var(--s-2) var(--s-4) calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-nav-inner {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mobile-nav-item.active {
+  color: var(--gold-dark);
+}
+
+.mobile-nav-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 960px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+  .member-progress-wrap {
+    margin-left: 0;
+    width: 100%;
+    margin-top: var(--s-3);
+  }
+}
+
+@media (max-width: 768px) {
+  .member-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-3);
+  }
+  .member-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+  }
+  .member-name {
+    font-size: 1.25rem;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  body {
+    padding-bottom: 80px;
+  }
+  .floor-card {
+    padding: var(--s-4);
+    gap: var(--s-3);
+  }
+  .floor-card .floor-numeral {
+    font-size: 1.5rem;
+    width: 36px;
+  }
+  .floor-card .floor-desc {
+    display: none;
+  }
+  .navbar-right {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ALERT BANNER -->
+<div class="alert-banner fade-up">
+  <div class="container">
+    <a href="v2-onboarding.html">
+      <span>&#9888;&#65039;</span>
+      Ton questionnaire d'entree n'est pas encore rempli — Commence maintenant
+      <span class="arrow">&rarr;</span>
+    </a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="container">
+    <div class="navbar-inner">
+      <div class="navbar-brand">
+        <div class="navbar-brand-icon">E</div>
+        <div class="navbar-brand-text">L'Empire</div>
+      </div>
+      <div class="navbar-links">
+        <a class="navbar-link active" href="#">L'Hotel</a>
+        <a class="navbar-link" href="#">Enfer</a>
+        <a class="navbar-link" href="#">Membres</a>
+        <a class="navbar-link" href="#">School</a>
+      </div>
+      <div class="navbar-right">
+        <span class="badge badge-gold">Membre #022</span>
+        <div class="member-avatar" style="width:36px;height:36px;font-size:0.875rem;">I</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MEMBER STRIP -->
+<section class="member-strip">
+  <div class="container">
+    <div class="member-strip-inner fade-up">
+      <div class="member-avatar">I</div>
+      <div class="member-info">
+        <div class="member-name">Salut, Imade</div>
+        <div class="member-meta">
+          <span class="badge badge-gold">Ambitieux</span>
+          <span class="badge badge-dark">Membre #022</span>
+        </div>
+      </div>
+      <div class="member-progress-wrap">
+        <div>
+          <div class="member-progress-label">14%</div>
+          <div class="member-progress-text">Progression globale</div>
+        </div>
+        <div class="member-progress-bar">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 14%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN DASHBOARD -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="dashboard-layout">
+
+      <!-- LEFT: HOTEL FLOORS -->
+      <div>
+        <div class="hotel-section-title fade-up delay-1">L'Hotel &mdash; Ton parcours</div>
+
+        <div class="floors-list">
+
+          <!-- Floor V (top, locked) -->
+          <div class="floor-card locked fade-up delay-2">
+            <div class="floor-numeral">V</div>
+            <div class="floor-body">
+              <div class="floor-title">La Finalite</div>
+              <div class="floor-desc">Tu es autonome, heureux, et tu construis ton empire au quotidien.</div>
+            </div>
+            <div class="floor-right">
+              <div class="floor-status-badge status-locked">Verrouille</div>
+              <div class="floor-progress-pct">0%</div>
+            </div>
+          </div>
+
+          <!-- Floor IV (locked) -->
+          <div class="floor-card locked fade-up delay-2">
+            <div class="floor-numeral">IV</div>
+            <div class="floor-body">
+              <div class="floor-title">Optimisation</div>
+              <div class="floor-desc">Routine, prospection multi-canal, conversion. Le cercle vertueux.</div>
+            </div>
+            <div class="floor-right">
+              <div class="floor-status-badge status-locked">Verrouille</div>
+              <div class="floor-progress-pct">0%</div>
+            </div>
+          </div>
+
+          <!-- Floor III (locked) -->
+          <div class="floor-card locked fade-up delay-3">
+            <div class="floor-numeral">III</div>
+            <div class="floor-body">
+              <div class="floor-title">Competences & Entrainement</div>
+              <div class="floor-desc">Apprendre a vendre, prospecter, closer. Le chatbot vente vit ici.</div>
+            </div>
+            <div class="floor-right">
+              <div class="floor-status-badge status-locked">Verrouille</div>
+              <div class="floor-progress-pct">0%</div>
+            </div>
+          </div>
+
+          <!-- Floor II (locked) -->
+          <div class="floor-card locked fade-up delay-3">
+            <div class="floor-numeral">II</div>
+            <div class="floor-body">
+              <div class="floor-title">Offre & Business Model</div>
+              <div class="floor-desc">Transformer ton WHY en offre concrete. Quoi vendre, a qui, a quel prix.</div>
+            </div>
+            <div class="floor-right">
+              <div class="floor-status-badge status-locked">Verrouille</div>
+              <div class="floor-progress-pct">0%</div>
+            </div>
+          </div>
+
+          <!-- Floor I (locked) -->
+          <div class="floor-card locked fade-up delay-4">
+            <div class="floor-numeral">I</div>
+            <div class="floor-body">
+              <div class="floor-title">Le Why</div>
+              <div class="floor-desc">Pourquoi tu te leves, qui tu veux aider, pourquoi eux. 80% du travail.</div>
+            </div>
+            <div class="floor-right">
+              <div class="floor-status-badge status-locked">Verrouille</div>
+              <div class="floor-progress-pct">0%</div>
+            </div>
+          </div>
+
+          <!-- Floor 0 (ACTIVE) -->
+          <div class="floor-card active fade-up delay-5">
+            <div class="floor-numeral">0</div>
+            <div class="floor-body">
+              <div class="floor-title">Semaine de l'Enfer</div>
+              <div class="floor-desc">7 jours intenses pour filtrer les non-serieux et poser les fondations.</div>
+            </div>
+            <div class="floor-right">
+              <div class="floor-status-badge status-active">En cours</div>
+              <div style="display:flex;align-items:center;gap:var(--s-2);">
+                <div class="floor-progress-mini"><div class="fill" style="width:14%;"></div></div>
+                <span class="floor-progress-pct" style="color:var(--gold-dark);">14%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <div class="sidebar">
+
+        <!-- Actions du jour -->
+        <div class="sidebar-card fade-up delay-3">
+          <div class="sidebar-card-title">Tes 3 actions du jour</div>
+          <div class="action-list">
+            <div class="action-item">
+              <div class="action-checkbox checked" onclick="this.classList.toggle('checked');this.closest('.action-item').querySelector('.action-text').classList.toggle('done')"></div>
+              <span class="action-text done">Ecouter le module Mindset (Jour 2)</span>
+            </div>
+            <div class="action-item">
+              <div class="action-checkbox" onclick="this.classList.toggle('checked');this.closest('.action-item').querySelector('.action-text').classList.toggle('done')"></div>
+              <span class="action-text">Faire l'exercice des 5 Pourquoi</span>
+            </div>
+            <div class="action-item">
+              <div class="action-checkbox" onclick="this.classList.toggle('checked');this.closest('.action-item').querySelector('.action-text').classList.toggle('done')"></div>
+              <span class="action-text">Passer 3 appels d'etude de marche</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Weekly presence -->
+        <div class="sidebar-card fade-up delay-4">
+          <div class="sidebar-card-title">Presence cette semaine</div>
+          <div class="presence-tracker">
+            <div class="presence-day">
+              <div class="presence-day-dot filled"></div>
+              <span class="presence-day-label">L</span>
+            </div>
+            <div class="presence-day">
+              <div class="presence-day-dot filled"></div>
+              <span class="presence-day-label">M</span>
+            </div>
+            <div class="presence-day">
+              <div class="presence-day-dot today"></div>
+              <span class="presence-day-label">M</span>
+            </div>
+            <div class="presence-day">
+              <div class="presence-day-dot"></div>
+              <span class="presence-day-label">J</span>
+            </div>
+            <div class="presence-day">
+              <div class="presence-day-dot"></div>
+              <span class="presence-day-label">V</span>
+            </div>
+            <div class="presence-day">
+              <div class="presence-day-dot"></div>
+              <span class="presence-day-label">S</span>
+            </div>
+            <div class="presence-day">
+              <div class="presence-day-dot"></div>
+              <span class="presence-day-label">D</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote card -->
+        <div class="quote-card fade-up delay-5">
+          <div class="quote-icon">&ldquo;</div>
+          <p class="quote-text">
+            T'as pas besoin de tout comprendre aujourd'hui. T'as juste besoin de faire le prochain pas. Le reste viendra.
+          </p>
+          <div class="quote-author">&mdash; Matheo</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="#" class="mobile-nav-item active">
+      <span class="mobile-nav-icon">&#127979;</span>
+      Hotel
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#128293;</span>
+      Enfer
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#128101;</span>
+      Membres
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#127891;</span>
+      School
+    </a>
+    <a href="#" class="mobile-nav-item">
+      <span class="mobile-nav-icon">&#8943;</span>
+      Plus
+    </a>
+  </div>
+</nav>
+
+</body>
+</html>

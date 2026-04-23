@@ -1,0 +1,30 @@
+# Vidéos lourdes (gérées à part via cloud)
+*.mp4
+*.mov
+*.avi
+*.webm
+
+# Node
+node_modules/
+.next/
+dist/
+build/
+
+# Env / secrets
+.env
+.env.local
+.env*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*

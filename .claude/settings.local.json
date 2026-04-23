@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(rmdir empire-app:*)",
+      "Bash(npx --yes create-next-app@latest empire-app --typescript --tailwind --eslint --app --src-dir --import-alias @/* --use-npm --no-turbopack --yes)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4000/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4000/index.html)",
+      "Bash(curl -s http://localhost:4000/)",
+      "Bash(curl -s -L -o /dev/null -w \"%{url_effective} %{http_code}\" http://localhost:4000/index.html)",
+      "Bash(npm run:*)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(xargs ls:*)",
+      "Bash(ls -lt /e/matheo/prototype/*.html /e/matheo/prototype/*.css)"
+    ]
+  }
+}
