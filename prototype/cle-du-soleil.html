@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clé du Soleil — Conciergerie de charme · Côte Provençale</title>
+<meta name="description" content="Conciergerie premium en Provence. Nous prenons soin de votre bien, vos voyageurs, votre tranquillité. La Ciotat, Cassis, Bandol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ochre-deep: #A87332;
+    --ochre: #C89654;
+    --ochre-warm: #D4A361;
+    --sand: #E8D4A8;
+    --cream: #FBF5E8;
+    --cream-warm: #F5EAD1;
+    --ink: #2B1F14;
+    --ink-soft: #5A4530;
+    --muted: #8A7255;
+    --line: #E8DCC4;
+    --gold: #F4C460;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
+  .italic { font-style: italic; }
+
+  a { color: inherit; text-decoration: none; }
+  img, video { max-width: 100%; display: block; }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.4s ease;
+  }
+  .nav.scrolled {
+    background: rgba(251, 245, 232, 0.92);
+    backdrop-filter: blur(16px);
+    padding: 16px 32px;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--cream);
+    transition: color 0.4s;
+  }
+  .nav.scrolled .nav-brand { color: var(--ink); }
+  .nav-brand svg { width: 36px; height: 36px; }
+  .nav-brand-text {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .nav-brand-text small {
+    display: block;
+    font-size: 8px;
+    letter-spacing: 3px;
+    margin-top: 3px;
+    opacity: 0.7;
+  }
+  .nav-links {
+    display: flex; gap: 36px;
+    color: var(--cream);
+    transition: color 0.4s;
+  }
+  .nav.scrolled .nav-links { color: var(--ink); }
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: currentColor;
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--ink) !important;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--white);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: var(--cream);
+  }
+  .hero-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .hero-video.loaded { opacity: 1; }
+  .hero-fallback {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(244,196,96,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(200,150,84,0.3) 0%, transparent 60%),
+      linear-gradient(135deg, #6B4A22 0%, #A87332 40%, #D4A361 70%, #E8D4A8 100%);
+    z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(43,31,20,0.55) 0%, rgba(43,31,20,0.25) 40%, rgba(43,31,20,0.7) 100%);
+    z-index: 2;
+  }
+  .hero-content {
+    position: relative; z-index: 3;
+    padding: 0 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 14px;
+    font-size: 11px; letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 8vw, 120px);
+    line-height: 0.95;
+    font-weight: 300;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    max-width: 15ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 520px;
+    opacity: 0.92;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 16px;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 18px 36px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(244,196,96,0.4);
+  }
+  .btn-ghost {
+    color: var(--cream);
+    padding: 18px 36px;
+    border: 1px solid rgba(251,245,232,0.35);
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    background: rgba(251,245,232,0.1);
+    border-color: var(--cream);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .hero-scroll::after {
+    content: ''; width: 1px; height: 40px;
+    background: currentColor;
+    animation: scroll-hint 2s ease-in-out infinite;
+  }
+  @keyframes scroll-hint {
+    0%, 100% { transform: scaleY(0.3); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+  }
+
+  .hero-badges {
+    position: absolute;
+    bottom: 60px; right: 40px;
+    z-index: 3;
+    display: flex; gap: 32px;
+    color: var(--cream);
+  }
+  .hero-badge {
+    text-align: right;
+  }
+  .hero-badge-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--gold);
+  }
+  .hero-badge-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 6px;
+  }
+
+  /* ============ SECTION BASE ============ */
+  section { padding: 120px 0; position: relative; }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--ochre-deep);
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--ochre);
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h2 em {
+    font-style: italic;
+    color: var(--ochre-deep);
+  }
+  .lead {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 640px;
+    font-weight: 300;
+  }
+
+  /* ============ INTRO ============ */
+  .intro { background: var(--cream); }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .intro-text h2 { margin-bottom: 32px; }
+  .intro-signature {
+    margin-top: 40px;
+    display: flex; align-items: center; gap: 16px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .intro-signature::before {
+    content: ''; width: 40px; height: 1px; background: var(--ochre);
+  }
+  .intro-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 4px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 40% 30%, rgba(244,196,96,0.5) 0%, transparent 55%),
+      linear-gradient(150deg, #C89654 0%, #A87332 50%, #6B4A22 100%);
+    box-shadow: 0 30px 80px rgba(107,74,34,0.35);
+  }
+  .intro-visual video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+  .intro-visual video.loaded { opacity: 1; }
+  .intro-visual::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(43,31,20,0.4) 100%);
+  }
+  .intro-stamp {
+    position: absolute;
+    bottom: 32px; left: 32px;
+    z-index: 2;
+    color: var(--cream);
+  }
+  .intro-stamp-num {
+    font-family: 'Fraunces', serif;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .intro-stamp-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+    max-width: 160px;
+    line-height: 1.5;
+  }
+
+  /* ============ SERVICES ============ */
+  .services {
+    background: var(--cream-warm);
+    position: relative;
+  }
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service {
+    background: var(--white);
+    padding: 40px 32px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--ochre);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(168,115,50,0.15);
+  }
+  .service:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--ochre-deep);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .service-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 24px;
+    color: var(--ochre-deep);
+  }
+  .service h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .service p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ============ STATS ============ */
+  .stats {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+  .stats-video.loaded { opacity: 0.25; }
+  .stats::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, var(--ink) 90%);
+    z-index: 1;
+  }
+  .stats-inner {
+    position: relative; z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .stat {
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+  .stat + .stat::before {
+    content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+    width: 1px; background: rgba(251,245,232,0.15);
+  }
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 68px;
+    line-height: 1;
+    color: var(--gold);
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* ============ TERRITOIRE ============ */
+  .territoire {
+    padding: 0;
+    height: 90vh;
+    min-height: 640px;
+    position: relative;
+    overflow: hidden;
+    color: var(--cream);
+  }
+  .territoire-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+  .territoire-video.loaded { opacity: 1; }
+  .territoire-fallback {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(244,196,96,0.3) 0%, transparent 60%),
+      linear-gradient(120deg, #6B4A22 0%, #A87332 45%, #C89654 100%);
+  }
+  .territoire::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(43,31,20,0.85) 0%, rgba(43,31,20,0.3) 60%, transparent 100%);
+    z-index: 1;
+  }
+  .territoire-content {
+    position: relative; z-index: 2;
+    height: 100%;
+    display: flex; align-items: center;
+    padding: 0 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .territoire-inner { max-width: 560px; }
+  .territoire h2 { color: var(--cream); }
+  .territoire h2 em { color: var(--gold); }
+  .territoire .lead { color: rgba(251,245,232,0.9); }
+  .territoire-cities {
+    margin-top: 40px;
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .city-chip {
+    padding: 10px 20px;
+    border: 1px solid rgba(251,245,232,0.4);
+    border-radius: 100px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .city-chip.active {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+
+  /* ============ PROCESSUS ============ */
+  .processus { background: var(--cream); }
+  .processus-header { text-align: center; margin-bottom: 80px; }
+  .processus-header .eyebrow { justify-content: center; }
+  .processus-header .lead { margin: 0 auto; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 32px;
+    position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 32px; left: 8%; right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--ochre) 20%, var(--ochre) 80%, transparent 100%);
+    z-index: 0;
+  }
+  .step {
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+  .step-num {
+    width: 64px; height: 64px;
+    background: var(--cream);
+    border: 2px solid var(--ochre);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--ochre-deep);
+    font-weight: 500;
+  }
+  .step h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .step p {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ============ GALERIE ============ */
+  .galerie { background: var(--cream-warm); padding-bottom: 60px; }
+  .galerie-header {
+    display: flex; justify-content: space-between; align-items: end;
+    margin-bottom: 60px;
+    gap: 60px;
+  }
+  .galerie-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 320px 320px;
+    gap: 16px;
+  }
+  .g-item {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--ochre);
+  }
+  .g-item::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(150deg,
+      rgba(200,150,84,0.4) 0%,
+      rgba(107,74,34,0.9) 100%);
+    z-index: 1;
+    transition: opacity 0.4s;
+  }
+  .g-item:hover::before { opacity: 0.6; }
+  .g-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(43,31,20,0.85) 100%);
+    z-index: 2;
+  }
+  .g-item video, .g-item img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0;
+    transition: transform 6s ease-out, opacity 1s;
+  }
+  .g-item video.loaded, .g-item img.loaded { opacity: 1; }
+  .g-item:hover video, .g-item:hover img { transform: scale(1.05); }
+  .g-item-caption {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    z-index: 3;
+    color: var(--cream);
+  }
+  .g-item-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .g-item-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .g-item.big { grid-row: 1 / span 2; }
+
+  /* ============ TÉMOIGNAGES ============ */
+  .temoignages { background: var(--cream); }
+  .temoignages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+  }
+  .temoignage {
+    background: var(--white);
+    padding: 40px 36px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .temoignage-quote {
+    font-family: 'Fraunces', serif;
+    font-size: 120px;
+    line-height: 0.6;
+    color: var(--ochre);
+    opacity: 0.3;
+    position: absolute;
+    top: 24px; left: 20px;
+  }
+  .temoignage-stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .temoignage p {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-style: italic;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+    font-weight: 400;
+  }
+  .temoignage-author {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .temoignage-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ochre) 0%, var(--ochre-deep) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+  }
+  .temoignage-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .temoignage-role {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ============ FAQ ============ */
+  .faq { background: var(--cream-warm); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .faq-list details {
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  .faq-list details[open] summary { color: var(--ochre-deep); }
+  .faq-list summary {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after {
+    content: '+';
+    font-size: 24px;
+    color: var(--ochre);
+    transition: transform 0.3s;
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+  }
+  .faq-list details[open] summary::after {
+    content: '−';
+    transform: rotate(0deg);
+  }
+  .faq-list details p {
+    margin-top: 16px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ============ CTA FINAL ============ */
+  .cta-final {
+    background: var(--ink);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    padding: 140px 0;
+    text-align: center;
+  }
+  .cta-final-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+  .cta-final-video.loaded { opacity: 0.35; }
+  .cta-final::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, transparent 20%, var(--ink) 85%);
+    z-index: 1;
+  }
+  .cta-final-content {
+    position: relative; z-index: 2;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .cta-final h2 { color: var(--cream); margin-bottom: 24px; }
+  .cta-final h2 em { color: var(--gold); }
+  .cta-final .lead { color: rgba(251,245,232,0.85); margin: 0 auto 48px; }
+  .cta-final-actions {
+    display: inline-flex; gap: 16px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .cta-final-meta {
+    margin-top: 60px;
+    display: flex; gap: 48px;
+    justify-content: center;
+    font-size: 13px;
+    color: rgba(251,245,232,0.7);
+  }
+  .cta-final-meta strong {
+    color: var(--gold);
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: #1A130B;
+    color: rgba(251,245,232,0.8);
+    padding: 80px 0 32px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 14px;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .footer-brand svg { width: 44px; height: 44px; }
+  .footer-brand-text {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .footer-brand-text small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 4px;
+    opacity: 0.6;
+  }
+  .footer-col h5 {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .footer-col a, .footer-col p {
+    display: block;
+    font-size: 13px;
+    padding: 6px 0;
+    color: rgba(251,245,232,0.7);
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    padding-top: 32px;
+    border-top: 1px solid rgba(251,245,232,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(251,245,232,0.5);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .container { padding: 0 20px; }
+    section { padding: 80px 0; }
+    .intro-grid, .services-header, .faq-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .stat + .stat::before { display: none; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .steps::before { display: none; }
+    .galerie-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(5, 260px);
+    }
+    .g-item.big { grid-row: auto; }
+    .temoignages-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .hero-badges { display: none; }
+    .cta-final-meta { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGO SVG (défini une fois, réutilisé) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="brand-mark" viewBox="0 0 100 100">
+      <!-- Cercle central du soleil -->
+      <circle cx="50" cy="45" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <!-- Trou de serrure (clé au centre) -->
+      <circle cx="50" cy="41" r="3.5" fill="currentColor"/>
+      <rect x="48.5" y="42" width="3" height="8" fill="currentColor"/>
+      <!-- Rayons du soleil -->
+      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="50" y1="18" x2="50" y2="26"/>
+        <line x1="50" y1="64" x2="50" y2="72"/>
+        <line x1="22" y1="45" x2="30" y2="45"/>
+        <line x1="70" y1="45" x2="78" y2="45"/>
+        <line x1="30" y1="25" x2="35" y2="30"/>
+        <line x1="65" y1="30" x2="70" y2="25"/>
+        <line x1="30" y1="65" x2="35" y2="60"/>
+        <line x1="65" y1="60" x2="70" y2="65"/>
+        <line x1="26" y1="35" x2="32" y2="37"/>
+        <line x1="68" y1="37" x2="74" y2="35"/>
+        <line x1="26" y1="55" x2="32" y2="53"/>
+        <line x1="68" y1="53" x2="74" y2="55"/>
+      </g>
+      <!-- Ligne du bas -->
+      <line x1="30" y1="82" x2="70" y2="82" stroke="currentColor" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand">
+    <svg><use href="#brand-mark"/></svg>
+    <div class="nav-brand-text">
+      Clé du Soleil
+      <small>Conciergerie</small>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#processus">Notre méthode</a>
+    <a href="#territoire">Territoire</a>
+    <a href="#temoignages">Avis</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#contact" class="nav-cta">Estimer mon bien</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-fallback"></div>
+  <!-- Vidéo 1 — HERO (golden hour drone villa) -->
+  <video class="hero-video" autoplay muted loop playsinline poster="">
+    <source src="videos/hero.mp4" type="video/mp4">
+    <source src="videos/hero.webm" type="video/webm">
+  </video>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Conciergerie premium · Côte Provençale</div>
+    <h1 class="serif">
+      Votre bien, entre <em>de bonnes mains.</em>
+    </h1>
+    <p class="hero-sub">
+      Nous prenons soin de votre location saisonnière comme si c'était la nôtre.
+      Accueil, ménage, maintenance, gestion — vous encaissez, on s'occupe du reste.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Estimer mes revenus →</a>
+      <a href="#services" class="btn-ghost">Découvrir nos services</a>
+    </div>
+  </div>
+
+  <div class="hero-badges">
+    <div class="hero-badge">
+      <div class="hero-badge-num serif">4,9<span style="font-size:18px;">/5</span></div>
+      <div class="hero-badge-label">Note propriétaires</div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-num serif">92%</div>
+      <div class="hero-badge-label">Taux d'occupation</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Explorer</div>
+</header>
+
+<!-- ============ INTRO ============ -->
+<section class="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <div class="eyebrow">Notre histoire</div>
+        <h2 class="serif">
+          Née de la lumière<br>
+          de <em>Provence.</em>
+        </h2>
+        <p class="lead">
+          Clé du Soleil est une conciergerie locale, indépendante et engagée. Nous accompagnons
+          les propriétaires de la côte entre <strong>La Ciotat, Cassis et Bandol</strong> qui
+          souhaitent louer leur bien sans en subir la logistique.
+        </p>
+        <p class="lead" style="margin-top: 16px;">
+          Notre promesse est simple : un service à visage humain, un accueil digne d'une maison
+          d'hôtes, et la tranquillité d'un partenaire fiable qui connaît son territoire par cœur.
+        </p>
+        <div class="intro-signature serif italic">
+          — Une équipe, une région, une exigence.
+        </div>
+      </div>
+
+      <div class="intro-visual">
+        <!-- Vidéo 2 — INTÉRIEUR CINÉMATIQUE -->
+        <video autoplay muted loop playsinline>
+          <source src="videos/interieur.mp4" type="video/mp4">
+        </video>
+        <div class="intro-stamp">
+          <div class="intro-stamp-num serif">2019</div>
+          <div class="intro-stamp-label">Année de création · À votre service depuis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="eyebrow">Nos prestations</div>
+        <h2 class="serif">
+          Un service <em>clé en main,</em><br>
+          de A à Z.
+        </h2>
+      </div>
+      <p class="lead">
+        Six missions au cœur de notre métier. Chacune est pensée pour que votre
+        bien tourne à plein régime — sans que vous ayez à décrocher un seul appel.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service">
+        <div class="service-num">01 · GESTION</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="4" width="18" height="16" rx="1"/>
+          <line x1="3" y1="9" x2="21" y2="9"/>
+          <path d="M8 13h2M8 17h6"/>
+        </svg>
+        <h3 class="serif">Gestion locative</h3>
+        <p>Diffusion multi-plateformes (Airbnb, Booking, Abritel), tarification dynamique,
+        gestion du calendrier, réponse aux voyageurs sous 30 minutes.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-num">02 · ACCUEIL</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
+          <path d="M12 10v6M9 13h6"/>
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <h3 class="serif">Accueil personnalisé</h3>
+        <p>Remise des clés en main propre, welcome pack Provence (rosé de Bandol, savon
+        artisanal, huile d'olive), présentation des lieux et des bonnes adresses.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-num">03 · MÉNAGE</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 21h18M6 21V10l6-6 6 6v11"/>
+          <path d="M9 21v-6h6v6"/>
+        </svg>
+        <h3 class="serif">Ménage hôtelier</h3>
+        <p>Équipe formée, checklist 42 points, produits éco-responsables, linge de lit et
+        de toilette premium fourni et blanchi en pressing partenaire.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-num">04 · MAINTENANCE</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 6l7 7-4 4-7-7 4-4z"/>
+          <path d="M10 10L3 17v4h4l7-7"/>
+        </svg>
+        <h3 class="serif">Maintenance & artisans</h3>
+        <p>Réseau d'artisans locaux de confiance, interventions rapides, forfait mensuel
+        transparent, aucun mauvais surprise sur la facture.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-num">05 · PHOTO</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 6h4l2-2h4l2 2h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <h3 class="serif">Reportage & annonce</h3>
+        <p>Séance photo pro, rédaction d'annonce optimisée, mise en avant sur nos réseaux.
+        Un bien qui se démarque loue 40% plus cher.</p>
+      </div>
+
+      <div class="service">
+        <div class="service-num">06 · REPORTING</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 3v18h18"/>
+          <path d="M7 15l4-4 4 4 5-6"/>
+        </svg>
+        <h3 class="serif">Reporting mensuel</h3>
+        <p>Tableau de bord clair chaque mois : revenus, taux d'occupation, avis reçus,
+        travaux réalisés. Transparence totale, aucun frais caché.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats">
+  <!-- Vidéo 6 — LE SOLEIL (rayons abstraits) -->
+  <video class="stats-video" autoplay muted loop playsinline>
+    <source src="videos/soleil.mp4" type="video/mp4">
+  </video>
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num serif">120+</div>
+        <div class="stat-label">Biens gérés</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num serif">92%</div>
+        <div class="stat-label">Taux d'occupation</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num serif">4,9<span style="font-size:32px;">/5</span></div>
+        <div class="stat-label">Note voyageurs</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num serif">+38%</div>
+        <div class="stat-label">Revenus vs. gestion perso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERRITOIRE ============ -->
+<section class="territoire" id="territoire">
+  <div class="territoire-fallback"></div>
+  <!-- Vidéo 5 — VUE AÉRIENNE (côte Calanques golden hour) -->
+  <video class="territoire-video" autoplay muted loop playsinline>
+    <source src="videos/aerienne.mp4" type="video/mp4">
+  </video>
+  <div class="territoire-content">
+    <div class="territoire-inner">
+      <div class="eyebrow" style="color: var(--gold);">Notre territoire</div>
+      <h2 class="serif">
+        Une côte<br>
+        que nous connaissons<br>
+        <em>par cœur.</em>
+      </h2>
+      <p class="lead">
+        Nous ne travaillons que sur un rayon de 30 km. Cette exigence géographique
+        est ce qui nous permet d'être sur place en 20 minutes, de connaître le meilleur
+        artisan pour chaque intervention, et de recommander les vraies bonnes adresses
+        à vos voyageurs.
+      </p>
+      <div class="territoire-cities">
+        <span class="city-chip active">La Ciotat</span>
+        <span class="city-chip active">Cassis</span>
+        <span class="city-chip active">Ceyreste</span>
+        <span class="city-chip">Bandol</span>
+        <span class="city-chip">Saint-Cyr-sur-Mer</span>
+        <span class="city-chip">Le Castellet</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESSUS ============ -->
+<section class="processus" id="processus">
+  <div class="container">
+    <div class="processus-header">
+      <div class="eyebrow">Notre méthode</div>
+      <h2 class="serif">
+        De la clé <em>à votre premier voyageur.</em>
+      </h2>
+      <p class="lead">
+        Cinq étapes, une seule signature. On s'occupe de tout, vous validez.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num serif">01</div>
+        <h4 class="serif">Visite gratuite</h4>
+        <p>On se déplace chez vous. Diagnostic du bien, estimation des revenus, réponses à vos questions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num serif">02</div>
+        <h4 class="serif">Contrat clair</h4>
+        <p>Mandat de gestion transparent, sans engagement de durée. Vous restez libre.</p>
+      </div>
+      <div class="step">
+        <div class="step-num serif">03</div>
+        <h4 class="serif">Mise en beauté</h4>
+        <p>Home staging léger, reportage photo pro, rédaction d'annonce, mise en ligne multi-plateformes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num serif">04</div>
+        <h4 class="serif">On s'occupe de tout</h4>
+        <p>Accueil, ménage, linge, maintenance, gestion des voyageurs, avis. Vous n'avez rien à faire.</p>
+      </div>
+      <div class="step">
+        <div class="step-num serif">05</div>
+        <h4 class="serif">Vous encaissez</h4>
+        <p>Virement mensuel, reporting détaillé, factures classées. Simple, net, précis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="galerie">
+  <div class="container">
+    <div class="galerie-header">
+      <div>
+        <div class="eyebrow">Nos biens</div>
+        <h2 class="serif">Quelques maisons dont<br>nous prenons <em>soin.</em></h2>
+      </div>
+      <p class="lead">
+        Villas avec vue mer, mas en pierre, appartements de standing.
+        Chaque bien reçoit la même attention.
+      </p>
+    </div>
+
+    <div class="galerie-grid">
+      <div class="g-item big">
+        <video autoplay muted loop playsinline>
+          <source src="videos/villa-1.mp4" type="video/mp4">
+        </video>
+        <div class="g-item-caption">
+          <div class="g-item-tag">Villa · La Ciotat</div>
+          <div class="g-item-title serif">La Bastide du Bec<br>de l'Aigle</div>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-item-caption">
+          <div class="g-item-tag">Mas · Cassis</div>
+          <div class="g-item-title serif">Le Mas des<br>Calanques</div>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-item-caption">
+          <div class="g-item-tag">Appart · Bandol</div>
+          <div class="g-item-title serif">La Terrasse<br>du Port</div>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-item-caption">
+          <div class="g-item-tag">Maison · Ceyreste</div>
+          <div class="g-item-title serif">La Maison<br>aux Oliviers</div>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-item-caption">
+          <div class="g-item-tag">Villa · Saint-Cyr</div>
+          <div class="g-item-title serif">Villa Bella<br>Vista</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TÉMOIGNAGES ============ -->
+<section class="temoignages" id="temoignages">
+  <div class="container">
+    <div style="text-align:center; max-width: 640px; margin: 0 auto;">
+      <div class="eyebrow" style="justify-content:center;">Ils nous font confiance</div>
+      <h2 class="serif">
+        Ce que disent<br>
+        nos <em>propriétaires.</em>
+      </h2>
+    </div>
+
+    <div class="temoignages-grid">
+      <div class="temoignage">
+        <div class="temoignage-quote serif">"</div>
+        <div class="temoignage-stars">★ ★ ★ ★ ★</div>
+        <p>Cela fait 3 ans que Clé du Soleil gère ma villa à Cassis. Zéro souci, un accueil
+        impeccable, et mes revenus ont bondi de 42% dès la première année.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-avatar serif">CM</div>
+          <div>
+            <div class="temoignage-name">Claire Meunier</div>
+            <div class="temoignage-role">Propriétaire · Cassis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignage">
+        <div class="temoignage-quote serif">"</div>
+        <div class="temoignage-stars">★ ★ ★ ★ ★</div>
+        <p>J'habite à Paris. Sans eux, impossible de louer mon appart de La Ciotat.
+        Réactivité, transparence, honnêteté — tout ce que je cherchais.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-avatar serif">TR</div>
+          <div>
+            <div class="temoignage-name">Thomas Roux</div>
+            <div class="temoignage-role">Propriétaire · La Ciotat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="temoignage">
+        <div class="temoignage-quote serif">"</div>
+        <div class="temoignage-stars">★ ★ ★ ★ ★</div>
+        <p>Une conciergerie qui respecte son territoire et ses biens. On sent l'amour du
+        métier. Mon mas est traité comme s'ils y vivaient eux-mêmes.</p>
+        <div class="temoignage-author">
+          <div class="temoignage-avatar serif">SL</div>
+          <div>
+            <div class="temoignage-name">Sophie Lambert</div>
+            <div class="temoignage-role">Propriétaire · Bandol</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <div class="eyebrow">Questions fréquentes</div>
+        <h2 class="serif">On répond<br>à toutes vos <em>questions.</em></h2>
+        <p class="lead" style="margin-top: 24px;">
+          Une question qui n'est pas ici ? Appelez-nous, on aime les vraies conversations.
+        </p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Quelle est votre commission ?</summary>
+          <p>Notre commission est de 20% HT sur le prix des nuitées. Aucun frais fixe, aucun
+          frais caché : si vous ne louez pas, vous ne payez rien. Tout est inclus (annonce,
+          accueil, ménage géré, maintenance coordonnée, reporting).</p>
+        </details>
+        <details>
+          <summary>Suis-je engagé sur une durée ?</summary>
+          <p>Non. Notre mandat est résiliable à tout moment avec un préavis d'un mois. Nous
+          préférons vous garder par la qualité de notre service, pas par un contrat.</p>
+        </details>
+        <details>
+          <summary>Comment estimez-vous les revenus potentiels ?</summary>
+          <p>Lors de la visite gratuite, nous croisons trois données : les prix de marché de
+          votre secteur, la saisonnalité, et les caractéristiques uniques de votre bien
+          (vue, terrasse, piscine, capacité). Vous recevez une estimation basse et haute.</p>
+        </details>
+        <details>
+          <summary>Qui gère les problèmes techniques (plomberie, électricité) ?</summary>
+          <p>Nous. Notre réseau d'artisans locaux intervient dans la journée pour les urgences.
+          Toute dépense au-dessus de 150 € est validée avec vous avant intervention.</p>
+        </details>
+        <details>
+          <summary>Puis-je bloquer des dates pour mon usage personnel ?</summary>
+          <p>Bien sûr, autant que vous voulez. Vous êtes propriétaire, vous restez maître
+          du calendrier. Nous vous demandons juste 72h de préavis pour ajuster le ménage.</p>
+        </details>
+        <details>
+          <summary>Que se passe-t-il en cas de dégradation ?</summary>
+          <p>Chaque séjour est couvert par la caution Airbnb / Booking, et nos partenaires
+          d'assurance couvrent le reste. Un état des lieux vidéo est fait avant chaque entrée.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="cta-final" id="contact">
+  <!-- Vidéo 3 — ACCUEIL VOYAGEUR (clé + soleil, signature brand) -->
+  <video class="cta-final-video" autoplay muted loop playsinline>
+    <source src="videos/cle.mp4" type="video/mp4">
+  </video>
+  <div class="cta-final-content">
+    <div class="eyebrow" style="color: var(--gold); justify-content:center;">Prêt à confier votre bien ?</div>
+    <h2 class="serif">
+      Une visite gratuite,<br>
+      une estimation <em>honnête.</em>
+    </h2>
+    <p class="lead">
+      Prenez rendez-vous en 30 secondes. Nous nous déplaçons chez vous
+      dans les 7 jours, sans engagement.
+    </p>
+    <div class="cta-final-actions">
+      <a href="tel:+33684107807" class="btn-primary">📞 06 84 10 78 07</a>
+      <a href="mailto:contact@cleudusoleil.fr" class="btn-ghost">Écrire un mail</a>
+    </div>
+    <div class="cta-final-meta">
+      <div>
+        <strong class="serif">7j / 7</strong>
+        <span>Nous répondons</span>
+      </div>
+      <div>
+        <strong class="serif">30 km</strong>
+        <span>Rayon d'intervention</span>
+      </div>
+      <div>
+        <strong class="serif">Sans engagement</strong>
+        <span>Mandat résiliable à tout moment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <svg style="color: var(--gold);"><use href="#brand-mark"/></svg>
+          <div class="footer-brand-text">
+            Clé du Soleil
+            <small>Conciergerie</small>
+          </div>
+        </div>
+        <p style="font-size: 14px; line-height: 1.7; color: rgba(251,245,232,0.65); max-width: 380px;">
+          Conciergerie de charme sur la côte provençale. Nous accompagnons
+          les propriétaires exigeants qui veulent louer sans les tracas.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5 class="serif">Services</h5>
+        <a href="#services">Gestion locative</a>
+        <a href="#services">Accueil voyageurs</a>
+        <a href="#services">Ménage hôtelier</a>
+        <a href="#services">Maintenance</a>
+        <a href="#services">Photo & annonce</a>
+      </div>
+      <div class="footer-col">
+        <h5 class="serif">Territoire</h5>
+        <a href="#">La Ciotat</a>
+        <a href="#">Cassis</a>
+        <a href="#">Ceyreste</a>
+        <a href="#">Bandol</a>
+        <a href="#">Saint-Cyr-sur-Mer</a>
+      </div>
+      <div class="footer-col">
+        <h5 class="serif">Contact</h5>
+        <p>+33 6 84 10 78 07</p>
+        <p>contact@cleudusoleil.fr</p>
+        <p style="margin-top: 12px;">3 rue du Port<br>13600 La Ciotat</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Clé du Soleil Conciergerie · Tous droits réservés</div>
+      <div>
+        <a href="#" style="margin-right: 24px;">Mentions légales</a>
+        <a href="#">Politique de confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Video reveal: only show a video once it's actually playing
+  // (avoids the black-box flash when the source file is missing)
+  document.querySelectorAll('video').forEach(v => {
+    const reveal = () => v.classList.add('loaded');
+    v.addEventListener('playing', reveal, { once: true });
+    v.addEventListener('loadeddata', reveal, { once: true });
+  });
+</script>
+
+</body>
+</html>
